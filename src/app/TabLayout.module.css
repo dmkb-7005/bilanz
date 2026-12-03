@@ -8,6 +8,8 @@
   padding-top: env(safe-area-inset-top, 0px);
   overflow: hidden;
 }
+/* Overview and Graph use the whole width on the tablet too (design 01) */
+.shellWide { max-width: none; }
 .main { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
 .nav {
@@ -43,7 +45,7 @@
 @media (min-width: 900px) {
   .shell { max-width: none; padding-left: 88px; }
   .main { width: 100%; max-width: 560px; margin: 0 auto; padding-top: 8px; }
-  .mainWide { max-width: 1400px; padding-left: 16px; padding-right: 16px; }
+  .mainWide { max-width: none; padding-left: 0; padding-right: 0; }
   .nav {
     position: fixed;
     left: 0;

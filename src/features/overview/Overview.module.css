@@ -1,0 +1,185 @@
+/* Overview (design 01, canvas "Bilanz – Overview"). Full width on laptop and tablet; the table card scrolls inside. */
+.ovScreen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 24px 24px; }
+.ovHeader { padding: 0; }
+
+.ovGlass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.fig { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* ---------- hero ---------- */
+.ovHero { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 18px 24px 20px; }
+.ovHeroLine { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ovHeroMonth { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--text); text-decoration: none; }
+.ovHeroMonth svg { color: var(--muted); }
+.ovBadge {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 14px;
+  text-decoration: none;
+}
+.ovHeroTotal { font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -1.5px; }
+.ovHeroChanges { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+.ovChangePill { height: 32px; display: inline-flex; align-items: center; padding: 0 12px; font-size: 15px; line-height: 22px; font-weight: 600; border-radius: 16px; }
+.ovPillUp { color: var(--positive); background: var(--positive-bg); }
+.ovPillDown { color: var(--danger); background: var(--danger-bg); }
+.ovPillFlat { color: var(--text-2); background: var(--surface-2); }
+.ovYear { font-size: 14px; line-height: 20px; color: var(--muted); }
+.ovYearValue { margin-left: 6px; font-size: 15px; font-weight: 600; }
+
+/* ---------- view switch ---------- */
+.ovSwitchRow { flex: none; height: 44px; margin: 14px 0 10px; display: flex; justify-content: flex-end; }
+.ovSwitch { height: 44px; box-sizing: border-box; display: flex; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+.ovSegment { height: 38px; padding: 0 18px; font-family: var(--font-ui); font-size: 14px; font-weight: 600; color: var(--text-2); background: transparent; border: 0; border-radius: 19px; }
+.ovSegment[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); }
+
+/* ---------- table card ---------- */
+.ovTableCard { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; }
+.ovScroll { flex: 1; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+.ovScroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.ovScroll::-webkit-scrollbar-thumb { background: var(--border-dashed); border-radius: 3px; }
+.ovScroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); }
+
+.up { color: var(--positive); }
+.down { color: var(--danger); }
+.flat, .muted { color: var(--muted); }
+.approx { color: var(--muted); font-style: italic; }
+
+/* totals view */
+.ovTotalsRow {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 1.4fr 1.2fr 140px 32px;
+  align-items: center;
+  padding: 0 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+.ovTotalsHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 44px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(42, 50, 66, 0.96);
+}
+.ovTotalsData { height: 48px; border-top: 1px solid var(--glass-border); }
+.ovTotalsData:hover, .ovTotalsData:focus-visible { background: rgba(61, 155, 255, 0.06); outline: none; }
+.ovTotalsGap { height: 36px; border-top: 1px solid var(--glass-border); font-size: 13px; color: var(--muted); }
+.ovRight { text-align: right; }
+.ovMonthCell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ovMonth { font-size: 15px; font-weight: 600; }
+.ovTotalCell { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.ovFigure { font-size: 15px; font-weight: 600; }
+.ovPct { font-size: 14px; font-weight: 500; }
+.ovMissing {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.ovChevron { justify-self: end; display: flex; color: var(--faint); }
+.ovNoValues { grid-column: 2 / 5; text-align: right; font-style: italic; }
+.ovNoteButton {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+}
+.ovNoteButton:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+
+/* all sources view: one grid per row; Month and Total stick to the left, the header to the top */
+.ovSrcRow { display: grid; width: max-content; min-width: 100%; }
+.ovSrcHead { position: sticky; top: 0; z-index: 2; height: 44px; font-size: 13px; font-weight: 500; }
+.ovSrcHead > * { background: #2a3242; }
+.ovSrcData { height: 56px; }
+.ovSrcGap { height: 36px; }
+.ovSrcData > *, .ovSrcGap > * { border-top: 1px solid var(--glass-border); }
+.ovPinMonth, .ovPinTotal { position: sticky; z-index: 1; background: #222937; }
+.ovSrcHead .ovPinMonth, .ovSrcHead .ovPinTotal { z-index: 3; background: #2a3242; }
+.ovPinMonth {
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 0 20px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  text-align: left;
+  border-width: 1px 0 0;
+  border-style: solid;
+  border-color: var(--glass-border);
+}
+button.ovPinMonth { cursor: pointer; }
+button.ovPinMonth:hover .ovMonth { color: var(--accent); }
+.ovSrcHead .ovPinMonth { color: var(--muted); border: 0; }
+.ovPinTotal {
+  left: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 16px;
+  border-right: 1px solid var(--border);
+  box-shadow: 6px 0 12px -6px rgba(0, 0, 0, 0.5);
+}
+.ovSrcHead .ovPinTotal { color: var(--muted); }
+.ovSmall { font-size: 12px; line-height: 16px; font-weight: 500; }
+.ovValue { font-size: 15px; line-height: 20px; font-weight: 600; }
+.ovSrcHeader { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; padding: 0 16px 0 8px; color: var(--text-2); white-space: nowrap; }
+.ovSrcHeaderLabel { overflow: hidden; text-overflow: ellipsis; }
+.ovDot { flex: none; width: 8px; height: 8px; border-radius: 4px; }
+.ovCell { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding-right: 16px; }
+.ovCellMissing { color: var(--warn); background: rgba(242, 179, 75, 0.06); }
+.ovCellHover { background: rgba(61, 155, 255, 0.12); }
+
+.ovTooltip {
+  position: fixed;
+  z-index: 30;
+  max-width: 320px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text);
+  background: #2e3647;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* ---------- empty ---------- */
+.ovEmpty { width: 100%; max-width: 480px; box-sizing: border-box; margin: 48px auto 0; display: flex; flex-direction: column; gap: 14px; padding: 24px; }
+.ovEmptyTitle { margin: 0 0 6px; font-size: 18px; line-height: 24px; font-weight: 600; }
+
+/* tablet portrait (bottom bar) */
+@media (max-width: 899px) {
+  .ovTotalsRow { grid-template-columns: 1fr 1.3fr 1.2fr 90px 24px; }
+  .ovTotalsData { height: 56px; }
+}

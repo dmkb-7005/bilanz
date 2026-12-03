@@ -18,6 +18,8 @@ const base = (size: number, rest: SVGProps<SVGSVGElement>) => ({
 // navigation and structure
 export const BackIcon = ({ size = 22, ...r }: P) => <svg {...base(size, r)}><path d="M15 18l-6-6 6-6" /></svg>;
 export const ChevronRight = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M9 6l6 6-6 6" /></svg>;
+export const ChevronUp = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M6 15l6-6 6 6" /></svg>;
+export const ChevronDown = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M6 9l6 6 6-6" /></svg>;
 export const CloseIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M18 6L6 18M6 6l12 12" /></svg>;
 export const PlusIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M12 5v14M5 12h14" /></svg>;
 export const MinusIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M5 12h14" /></svg>;
@@ -38,6 +40,9 @@ export const MonthEndIcon = ({ size = 20, ...r }: P) => (
 );
 export const ChartIcon = ({ size = 20, ...r }: P) => (
   <svg {...base(size, r)}><path d="M4 4v16h16" /><path d="M7.5 15l4-4.5 3 3L20 7" /></svg>
+);
+export const NoteIcon = ({ size = 16, ...r }: P) => (
+  <svg {...base(size, r)}><path d="M5 4h14v11l-5 5H5z" /><path d="M14 20v-5h5" /><path d="M8.5 9h7" /><path d="M8.5 12.5h4" /></svg>
 );
 export const DiceIcon = ({ size = 20, ...r }: P) => (
   <svg {...base(size, r)}>

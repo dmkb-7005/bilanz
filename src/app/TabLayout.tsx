@@ -33,7 +33,7 @@ export function TabLayout() {
     };
   }, []);
   return (
-    <div className={styles.shell}>
+    <div className={`${styles.shell} ${WIDE.has(pathname) ? styles.shellWide : ''}`}>
       <NightRidges />
       <div className={`${styles.main} ${WIDE.has(pathname) ? styles.mainWide : ''}`}>
         <Outlet />
