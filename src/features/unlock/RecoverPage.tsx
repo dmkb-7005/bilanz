@@ -94,7 +94,6 @@ export function RecoverPage() {
           <div className={formStyles.badgeOk}><CheckIcon size={14} />Recovery key accepted</div>
           <div className={formStyles.intro}>
             <h1 className={formStyles.title}>Choose a new master password</h1>
-            <p className={formStyles.lead}>Your data is untouched. Your other devices accept the new password after they sync.</p>
           </div>
           <div className={formStyles.fieldGroup}>
             <PasswordField label="New master password" value={password} onChange={setPassword} autoComplete="new-password" autoFocus disabled={busy} />
@@ -120,7 +119,6 @@ export function RecoverPage() {
         <StepIndicator step={1} total={2} />
         <div className={formStyles.intro}>
           <h1 className={formStyles.title}>Enter your recovery key</h1>
-          <p className={formStyles.lead}>Enter the recovery key you saved when you created your vault. Then choose a new master password.</p>
         </div>
         <div className={formStyles.fieldGroup}>
           <div className={formStyles.fieldGroup}>
@@ -152,7 +150,7 @@ export function RecoverPage() {
           ) : problem === 'wrong-vault' ? (
             <FieldMessage kind="error" height={40} lead={<>This recovery key doesn&#8217;t open this vault.</>}>If you made a new key in Settings, use that one.</FieldMessage>
           ) : (
-            <FieldMessage kind="hint" height={40}>Upper or lower case, with or without dashes. Mix-ups like O and 0 or I and 1 are fixed as you type.</FieldMessage>
+            <FieldMessage height={40} />
           )}
         </div>
       </FormScreen>

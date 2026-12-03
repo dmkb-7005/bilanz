@@ -62,10 +62,9 @@ function Row({ icon, label, sub, value, to, onClick, accent }: { icon: ReactNode
   return to ? <Link to={to} className={s.row}>{content}</Link> : <button type="button" className={s.row} onClick={onClick}>{content}</button>;
 }
 
-function OptionSheet<T extends number>({ title, intro, options, label, value, onPick, onClose }: { title: string; intro: string; options: T[]; label: (v: T) => string; value: T; onPick: (v: T) => void; onClose: () => void }) {
+function OptionSheet<T extends number>({ title, options, label, value, onPick, onClose }: { title: string; options: T[]; label: (v: T) => string; value: T; onPick: (v: T) => void; onClose: () => void }) {
   return (
     <BottomSheet title={title} onClose={onClose}>
-      <p className={s.sheetIntro}>{intro}</p>
       <div role="radiogroup" aria-label={title} className={s.radios}>
         {options.map((option) => (
           <button key={option} type="button" role="radio" aria-checked={option === value} className={`${s.radio} ${option === value ? s.radioOn : ''}`} onClick={() => onPick(option)}>
@@ -97,7 +96,7 @@ export function SettingsPage() {
       const outcome = await saveFile(backupFileName(now), encodeBackup(current.file));
       if (outcome === 'cancelled') return;
       await db.meta.put({ key: 'lastBackupAt', value: now.toISOString() });
-      snackbar.show({ message: 'Backup saved · Opens with your current master password or recovery key' });
+      snackbar.show({ message: 'Backup saved' });
     } catch {
       snackbar.show({ message: 'Bilanz couldn’t save the backup', icon: 'info' });
     } finally {
@@ -156,7 +155,6 @@ export function SettingsPage() {
                 {backup.state === 'never' ? (
                   <>
                     <span className={`${s.cardTitle} ${s.danger}`}>Never backed up</span>
-                    <span className={s.cardSub}>Export a backup and keep it somewhere safe.</span>
                   </>
                 ) : (
                   <>
@@ -170,7 +168,6 @@ export function SettingsPage() {
               <button type="button" className={formStyles.primary} disabled={exporting} onClick={() => void exportBackup()}>Export backup</button>
               <button type="button" className={formStyles.secondary} onClick={() => navigate('/restore')}><RestoreIcon />Restore from backup</button>
             </div>
-            <p className={s.hint}>The backup file is encrypted. It opens with the master password or recovery key <b className={s.hintStrong}>that are current when you save it</b>.</p>
           </div>
         </Section>
 
@@ -193,7 +190,6 @@ export function SettingsPage() {
             <span className={s.rowIcon}><StorageIcon /></span>
             <div className={s.storageText}>
               <span className={s.storageTitle}>Persistent storage</span>
-              <span className={s.rowSub}>The browser won&#8217;t clear Bilanz&#8217;s data to free up space.</span>
               {persisted === false && <button type="button" className={`${formStyles.secondary} ${s.requestButton}`} onClick={() => void requestPersistence()}>Request persistent storage</button>}
             </div>
             {persisted === true && <span className={`${s.badge} ${s.badgeOk}`}><CheckIcon size={14} />Granted</span>}
@@ -223,7 +219,6 @@ export function SettingsPage() {
       {sheet === 'idle' && (
         <OptionSheet
           title="Auto-lock after inactivity"
-          intro="Bilanz locks when you haven’t used it for this long."
           options={IDLE_OPTIONS}
           label={minutes}
           value={settings.lockIdleMinutes}
@@ -238,7 +233,6 @@ export function SettingsPage() {
       {sheet === 'background' && (
         <OptionSheet
           title="Lock when in background"
-          intro="Bilanz locks when it has been in the background for this long."
           options={BACKGROUND_OPTIONS}
           label={backgroundLabel}
           value={settings.lockBackgroundSeconds}

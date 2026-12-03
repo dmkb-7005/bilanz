@@ -164,7 +164,6 @@ export function DropboxJoinPage() {
         <StepIndicator step={1} total={2} />
         <div className={formStyles.intro}><h1 className={formStyles.title}>No vault found</h1></div>
         <Note kind="warn">There&#8217;s no Bilanz vault in this Dropbox ({view.email}) yet.</Note>
-        <p className={formStyles.lead}>Connect Dropbox in Settings on the device that has your vault first, or start a new vault here.</p>
       </FormScreen>
     );
   }
@@ -221,10 +220,8 @@ export function DropboxJoinPage() {
       <StepIndicator step={1} total={2} />
       <div className={formStyles.intro}>
         <h1 className={formStyles.title}>Connect your Dropbox</h1>
-        <p className={formStyles.lead}>Sign in to the Dropbox account where your other device keeps Bilanz&#8217;s vault. Bilanz only sees its own folder there, and everything in it is encrypted.</p>
       </div>
       {view.note && <Note kind={view.note.tone}>{view.note.text}</Note>}
-      <Note kind="info">First device? Go back and choose <b className={w.strong}>Create a new vault</b>, then connect Dropbox in Settings.</Note>
     </FormScreen>
   );
 }

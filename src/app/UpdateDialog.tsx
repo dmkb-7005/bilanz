@@ -60,7 +60,6 @@ export function UpdateDialog({ update, busy, onLater, onUpdate }: Props) {
           <button type="button" className={styles.ignore} disabled={busy} onClick={onLater}>Later</button>
           <button type="button" className={styles.reload} disabled={busy} onClick={onUpdate}>{busy ? 'Updating…' : 'Update now'}</button>
         </div>
-        <p className={styles.footnote}>Updating reloads Bilanz. Anything not saved on this screen is lost.</p>
       </div>
     </div>
   );

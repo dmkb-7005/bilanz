@@ -46,7 +46,7 @@ export function ChangePasswordPage() {
           </button>
         }
       >
-        {wrongCurrent ? <Note kind="error">That isn&#8217;t your current master password.</Note> : <Note kind="info">Your other devices accept the old password until they sync.</Note>}
+        {wrongCurrent && <Note kind="error">That isn&#8217;t your current master password.</Note>}
         <div className={formStyles.fieldGroup}>
           <PasswordField
             label="Current master password"

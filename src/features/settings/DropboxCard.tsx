@@ -33,7 +33,6 @@ export function DropboxCard() {
             <span className={s.cardSub}>{sync.running ? 'Connecting…' : 'Not connected'}</span>
           </div>
         </div>
-        <p className={s.cardText}>Sync this vault between your laptop and tablet. Bilanz only sees its own folder in your Dropbox, and everything in it is encrypted.</p>
         <button type="button" className={formStyles.primary} disabled={leaving || sync.running} onClick={() => signIn(sync.connect)}>
           {leaving || sync.running ? <><span className={formStyles.spinner} aria-hidden="true" />{sync.running ? 'Connecting Dropbox…' : 'Opening Dropbox…'}</> : 'Connect Dropbox'}
         </button>
@@ -58,7 +57,7 @@ export function DropboxCard() {
       <div className={`${s.card} ${s.problemCard}`}>
         {head(true)}
         <p role="alert" className={s.problemText}><b className={s.danger}>Sync problem:</b> {sync.problem.message}{auth ? ' Connect again.' : ''}</p>
-        <div className={s.hint}>{last ? `Last synced ${last}. ` : ''}Your changes are kept on this device.</div>
+        {last && <div className={s.hint}>Last synced {last}</div>}
         <button type="button" className={formStyles.primary} disabled={leaving} onClick={() => (auth ? signIn(sync.reconnect) : sync.syncNow())}>
           {auth ? 'Reconnect' : 'Try again'}
         </button>

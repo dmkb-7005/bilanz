@@ -116,7 +116,6 @@ export function CreateVaultPage() {
         <StepIndicator step={1} total={3} />
         <div className={formStyles.intro}>
           <h1 className={formStyles.title}>Choose a master password</h1>
-          <p className={formStyles.lead}>It unlocks Bilanz on all your devices. It can&#8217;t be reset by anyone: if you forget it, only your recovery key gets you back in.</p>
         </div>
         <div className={formStyles.fieldGroup}>
           <PasswordField label="Master password" value={password} onChange={setPassword} autoComplete="new-password" inputRef={firstField} />

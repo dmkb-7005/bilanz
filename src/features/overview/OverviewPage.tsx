@@ -35,7 +35,6 @@ export function OverviewPage() {
           </section>
           <section className={`${t.glass} ${t.placeholderCard}`}>
             <h2 className={t.placeholderTitle}>The month table comes here</h2>
-            <p className={t.placeholderText}>Totals per month and the change against the previous month. This is version 0.1.0: the empty, installable shell.</p>
           </section>
         </div>
       </div>

@@ -90,7 +90,6 @@ export function NewRecoveryKeyPage() {
           <span className={formStyles.noteIcon}><WarnIcon /></span>
           <span><b>Your current recovery key stops working</b> once your devices sync.</span>
         </div>
-        <p className={formStyles.lead}>Enter your master password to create a new recovery key. You&#8217;ll see it once, so have paper or a printer ready.</p>
         <div className={formStyles.fieldGroup}>
           <PasswordField
             label="Master password"

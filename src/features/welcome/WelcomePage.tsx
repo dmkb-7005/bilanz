@@ -23,7 +23,6 @@ export function WelcomePage() {
           <button type="button" className={formStyles.primary} onClick={() => navigate('/welcome/create')}>Create a new vault</button>
           <div className={s.secondaryGroup}>
             <button type="button" className={formStyles.secondary} onClick={() => navigate('/welcome/dropbox')}>Use my vault from Dropbox</button>
-            <div className={s.subline}>On your second device</div>
           </div>
           <button type="button" className={formStyles.textLink} onClick={() => navigate('/restore')}>Restore a backup file</button>
         </div>

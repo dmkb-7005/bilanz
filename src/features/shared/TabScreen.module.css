@@ -53,7 +53,6 @@
 .placeholderCard { display: flex; flex-direction: column; gap: 10px; padding: 20px 16px; }
 .placeholderLabel { margin: 0; color: var(--muted); font-size: 13px; line-height: 18px; }
 .placeholderTitle { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
-.placeholderText { margin: 0; color: var(--text-2); font-size: 14px; line-height: 20px; }
 .placeholderFacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 0; }
 .placeholderFact { display: flex; flex-direction: column; gap: 2px; }
 .placeholderNum { font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; font-size: 24px; line-height: 30px; font-weight: 700; }

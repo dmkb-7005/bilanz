@@ -15,7 +15,6 @@ export function MonthEndPage() {
           <section className={`${t.glass} ${t.placeholderCard}`}>
             <p className={t.placeholderLabel}>Month-end</p>
             <h2 className={t.placeholderTitle}>{monthLabel(shown)}</h2>
-            <p className={t.placeholderText}>One row per source with last month&#8217;s value, the keypad and &#8220;Same as last month&#8221; come here.</p>
           </section>
         </div>
       </div>

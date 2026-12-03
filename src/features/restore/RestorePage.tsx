@@ -165,16 +165,13 @@ export function RestorePage() {
         <StepIndicator step={1} total={total} />
         <div className={formStyles.intro}>
           <h1 className={formStyles.title}>Choose a backup file</h1>
-          <p className={formStyles.lead}>Pick a Bilanz backup (<span className={s.num}>bilanz-backup-….json.txt</span>).</p>
         </div>
         {replacing ? (
           <Note kind="warn">
             <b className={s.warn}>Restoring replaces all data on this device</b> ({describe(now)}) with the backup&#8217;s.
             {sync.connection ? ' Your other devices get the same data at their next sync.' : ''}
           </Note>
-        ) : (
-          <Note kind="info">The backup becomes this device&#8217;s vault. It opens with the master password or recovery key that were current when it was made.</Note>
-        )}
+        ) : null}
         {step.error && <Note kind="error">{step.error}</Note>}
       </FormScreen>
     );
@@ -199,7 +196,6 @@ export function RestorePage() {
             <h1 className={formStyles.title}>Unlock the backup</h1>
             <div className={s.fileLine}><FileIcon size={16} /><span className={s.fileName}>{step.fileName}</span></div>
           </div>
-          <p className={formStyles.lead}>Enter the {useKey ? 'recovery key' : 'master password'} that was current when this backup was made.</p>
           {useKey ? (
             <div className={formStyles.fieldGroup}>
               <div className={formStyles.fieldGroup}>
@@ -305,7 +301,7 @@ export function RestorePage() {
           {fact('This vault now', plan.current, plan.currentLastChange)}
         </div>
         {plan.same ? (
-          <Note kind="success">The backup has the same data as this vault. There&#8217;s nothing to restore.</Note>
+          null
         ) : (
           <>
             <div className={s.sectionLabel}>What changes</div>
@@ -314,7 +310,6 @@ export function RestorePage() {
               {plan.added > 0 && <li><RestoreIcon /><span><Num>{plan.added}</Num> {plan.added === 1 ? 'deleted entry comes back' : 'deleted entries come back'}</span></li>}
               {plan.reverted > 0 && <li><EditIcon /><span><Num>{plan.reverted}</Num> {plan.reverted === 1 ? 'changed entry goes' : 'changed entries go'} back to the backup&#8217;s version</span></li>}
             </ul>
-            <Note kind="info">Bilanz first saves a copy of your current vault (<span className={s.num}>{backupFileName(new Date(), 'before-restore')}</span>), so you can undo this by restoring that copy.</Note>
             {sync.connection && <div className={s.syncLine}><CloudIcon size={16} />Your other devices get the same data at their next sync.</div>}
           </>
         )}
@@ -341,12 +336,10 @@ export function RestorePage() {
           <div className={s.copyText}>
             <span>Copy of the previous vault saved</span>
             <span className={s.copyName}>{step.safetyCopy}</span>
-            <span className={s.copyHint}>On Android it&#8217;s in Downloads.</span>
           </div>
         </div>
       )}
       {plan && sync.connection && <div className={s.syncLine}><CloudIcon size={16} />Your other devices get the same data at their next sync.</div>}
-      {!plan && <Note kind="info">To sync with your other devices, connect Dropbox in Settings.</Note>}
     </FormScreen>
   );
 }

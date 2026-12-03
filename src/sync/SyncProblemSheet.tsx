@@ -22,7 +22,7 @@ export function SyncProblemSheet({ onClose }: { onClose: () => void }) {
           <span className={s.dangerCircle}><AlertIcon size={20} /></span>
           <p className={s.problemText} role="alert">{problem.message}</p>
         </div>
-        <p className={s.lead}>Your changes are kept on this device.{last ? ` Last synced ${syncedLabel(last)}.` : ''}</p>
+        {last && <p className={s.lead}>Last synced {syncedLabel(last)}</p>}
       </div>
       <div className={s.problemActions}>
         {problem.kind === 'auth' ? (

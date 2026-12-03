@@ -140,7 +140,7 @@ Installable, fully offline after the first load, `orientation: any`. **Approved-
 ## 10. Status
 
 - **v0.1.0 (scaffold, phase 1):** built from PassMan's code. Welcome, Create, Join from Dropbox, Unlock, Recover, Restore, Change password, New recovery key, Settings (Dropbox, backup, security, storage, version) work as in PassMan. The vault holds the Bilanz payload (sources, balances, month notes, devices); each device lists itself on first unlock. Overview, Month-end and Graph are placeholders (Overview shows record counts and devices). Laptop rail, full width for Overview and Graph from 900 px. Placeholder icons from the playbook starter.
-- **v0.1.1:** the Bilanz app icon ("Night ridge": a balance line along the night ridges that dips, climbs higher and ends at this month's dot, with a dotted green forecast) replaces the placeholder icons: `icon`, `icon-maskable`, `apple-touch-icon` (SVG + PNG) and `favicon-32`. The shortcut icon stays the playbook's.
+- **v0.1.1:** Done screen no longer offers a Chrome import; explanatory hints removed throughout (see Decisions).
 - **Not yet:** Sources, Month-end entry, Overview table, Graph, CSV import, device rename, backup reminder setting.
 
 ## 11. Decisions
@@ -149,3 +149,4 @@ Installable, fully offline after the first load, `orientation: any`. **Approved-
 - 2026-12-03: answers to the first questions: encrypted variant reusing PassMan; laptop + Android tablet only; approved-build gate; € only; free sources with unique labels, no types; source lifecycle (first/last month); missing values make a month incomplete; optional note per month; Xpence keypad, carry-over per source only; audit attributes without history; full-width Overview and Graph on the laptop; linear trend forecast over the last N months; hand-written SVG chart; Overview opens first; wide CSV import; reuse PassMan's Dropbox app with a separate file name.
 - 2026-12-03: the monthly entry tab is called **Month-end** (replaces the proposed "Record"); shortcut "Enter month-end balances", route `#/month-end`.
 - 2026-12-03: CSV import follows the user's Excel export (`BilanzSample.csv`): Windows‑1252, `;`, German long dates in the first column, German amounts with `€`, `Total` and `Delta prev Month` columns skipped, `Total` used as a check. The file needs no editing before import.
+- 2026-12-03: **Minimal hints.** One user who knows the app: no explanatory leads, tips or info notes. Only titles, labels, values, errors, and warnings before something that can't be undone (replacing a vault, a new recovery key, "shown only now"). Applies to all future screens and design briefs (replaces the PassMan copy style).

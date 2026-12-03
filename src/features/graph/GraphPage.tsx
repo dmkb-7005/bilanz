@@ -10,7 +10,6 @@ export function GraphPage() {
         <div className={t.placeholderWrap}>
           <section className={`${t.glass} ${t.placeholderCard}`}>
             <h2 className={t.placeholderTitle}>The graph comes here</h2>
-            <p className={t.placeholderText}>Total and sources over a chosen period, with a linear forecast.</p>
           </section>
         </div>
       </div>

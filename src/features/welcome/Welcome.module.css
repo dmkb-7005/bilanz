@@ -27,7 +27,6 @@
 .actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
 .secondaryGroup { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .secondaryGroup > button { font-size: 16px; }
-.subline { font-size: 13px; line-height: 18px; color: var(--muted); }
 
 /* ---------- create: step 2 ---------- */
 .securing { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding-bottom: 96px; text-align: center; }
@@ -44,7 +43,6 @@
 .doneHero { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .doneIcon { width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; color: var(--positive); background: var(--positive-bg); border-radius: 48px; }
 .doneTitle { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
-.doneText { margin: 0; max-width: 300px; font-size: 15px; line-height: 22px; color: var(--text-2); }
 .nextCard {
   padding-top: 14px;
   overflow: hidden;
@@ -71,7 +69,6 @@
 .nextText { flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .nextTitle { font-size: 15px; line-height: 22px; font-weight: 600; }
 .nextTitleAccent { color: var(--accent); }
-.nextSub { font-size: 13px; line-height: 18px; color: var(--muted); }
 .chevron { flex: none; display: flex; color: var(--muted); }
 .divider { height: 1px; margin-left: 70px; background: var(--glass-border); }
 
