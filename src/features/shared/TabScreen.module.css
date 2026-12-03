@@ -1,0 +1,61 @@
+/* Tab screens (Overview, Month-end, Graph, Settings): header + scrolling body over the night-ridges background. */
+.screen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.header { height: 56px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 16px; }
+.title { margin: 0; flex: 1; font-size: 22px; line-height: 28px; font-weight: 600; }
+.iconButton {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: 24px;
+}
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* floating Add button: above the navigation, lifted above a snackbar */
+.fab {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px) + var(--snackbar-lift, 0px));
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px 0 16px;
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--accent);
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 8px 24px rgba(61, 155, 255, 0.35);
+  transition: bottom 0.15s;
+}
+@media (min-width: 900px) {
+  .fab { position: fixed; right: 24px; bottom: calc(24px + var(--snackbar-lift, 0px)); }
+}
+
+/* scaffold placeholders (v0.1.0): replaced screen by screen in phase 4 */
+.placeholderWrap { display: flex; flex-direction: column; gap: 12px; padding: 8px 16px 24px; }
+.placeholderCard { display: flex; flex-direction: column; gap: 10px; padding: 20px 16px; }
+.placeholderLabel { margin: 0; color: var(--muted); font-size: 13px; line-height: 18px; }
+.placeholderTitle { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+.placeholderText { margin: 0; color: var(--text-2); font-size: 14px; line-height: 20px; }
+.placeholderFacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 0; }
+.placeholderFact { display: flex; flex-direction: column; gap: 2px; }
+.placeholderNum { font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; font-size: 24px; line-height: 30px; font-weight: 700; }
+.placeholderList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); font-size: 14px; }
+.placeholderThis { color: var(--positive); font-size: 13px; font-weight: 600; }

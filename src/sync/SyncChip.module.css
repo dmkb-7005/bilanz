@@ -1,0 +1,22 @@
+/* Sync chip in the tab headers (from PassMan). */
+.chipButton { height: 48px; display: flex; align-items: center; padding: 0; background: transparent; border: 0; }
+.chip {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--muted);
+  background: rgba(42, 50, 66, 0.7);
+  border-radius: 15px;
+}
+.chipIcon { display: flex; }
+.chip-syncing { color: var(--text-2); }
+.chip-offline { color: var(--warn); background: var(--warn-bg); font-weight: 600; }
+.chip-problem { color: var(--danger); background: var(--danger-badge-bg); font-weight: 600; }
+.chip-not-connected { background: transparent; }
+.spin { display: flex; animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

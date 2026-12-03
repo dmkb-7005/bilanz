@@ -1,0 +1,37 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(8, 11, 18, 0.6);
+}
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.handleArea { height: 20px; flex: none; display: flex; align-items: center; justify-content: center; }
+.handle { width: 36px; height: 4px; border-radius: 2px; background: var(--border); }
+.head { height: 56px; flex: none; display: flex; align-items: center; padding: 0 4px 0 20px; }
+.title { flex: 1; margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+.close {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 24px;
+}
+.body { min-height: 0; overflow-y: auto; }
+.footer { flex: none; padding: 8px 16px 24px; }
