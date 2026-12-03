@@ -52,6 +52,7 @@ class Device {
   version = 0;
   lastSyncedRev: string | null = null;
   syncedVersion = '0';
+  deviceId = DEVICE_A;
   constructor(
     public session: VaultSession,
     public payload: Payload,
@@ -89,7 +90,7 @@ class Device {
       vaultId: this.session.vaultId,
       snapshot: () => ({ file: this.session.file, version: String(this.version) }),
       integrate: async (remote) => {
-        const r = await integrateRemote(this.session, this.payload, remote);
+        const r = await integrateRemote(this.session, this.payload, remote, this.deviceId);
         if (r.localChanged) {
           this.payload = r.payload;
           const sealed = await sealPayload(this.session, r.payload);
@@ -238,6 +239,27 @@ describe('sync engine', () => {
       expect(values).toHaveLength(1);
       expect(values[0]).toMatchObject({ amountCents: 250_00, updatedBy: 'device-b' });
     }
+  });
+
+  it('never loses a value whose source was deleted on the other device meanwhile', async () => {
+    const box = new FakeDropbox();
+    const giro = src('Giro');
+    const a = await Device.create([giro]);
+    await a.sync(box);
+    const b = await Device.join((await downloadVault(box)).file, a);
+    b.lastSyncedRev = box.meta!.rev;
+    b.deviceId = 'device-b';
+
+    await a.edit(tombstone(giro.id, tick().toISOString()));
+    await b.editBalance(makeBalance(giro.id, '2026-11', 100_00, tick().toISOString(), 'device-b'));
+    await a.sync(box);
+    await b.sync(box);
+    await a.sync(box);
+    for (const d of [a, b]) {
+      expect(live(d.payload.balances)).toHaveLength(1);
+      expect(live<Source>(d.payload.sources)).toMatchObject([{ id: giro.id, label: 'Restored source 2026-11' }]);
+    }
+    expect(a.payload).toEqual(b.payload);
   });
 
   it('rejects an incomplete download', async () => {

@@ -82,7 +82,10 @@ Devices are never deleted (a few bytes each). They're needed to resolve old audi
 
 PassMan's rule applied to each collection separately (`sources`, `balances`, `notes`, `devices`): per `id`, present on one side → take it; on both → the later `updatedAt` wins (tombstones included); equal `updatedAt` with different content → the one whose canonical JSON sorts first.
 
-After a merge, cross-record rules can in rare cases be broken by edits made at the same time on two devices (e.g. a balance added offline on the tablet for a source deleted on the laptop, or two sources given the same label). The app **never drops data** for this. A balance whose source is a tombstone **brings the source back** (the merge keeps the later tombstone/record, then `repair()` restores the source with a new `updatedAt`). Duplicate labels get " (2)" appended to the later one. `repair()` is pure and tested, and runs after every merge.
+After a merge, cross-record rules can in rare cases be broken by edits made at the same time on two devices (e.g. a balance added offline on the tablet for a source deleted on the laptop, or two sources given the same label). The app **never drops data** for this. `repair()` (`domain/repair.ts`) runs after every merge, is pure and tested, and repairs the same way on every device:
+- A balance whose source is a tombstone brings the source back as **"Restored source YYYY-MM"** (grey, open range from its first value). A tombstone keeps no label, so the old one can't be recovered; rename it in Sources.
+- A balance outside its source's active range (range narrowed on another device) widens the range.
+- Two sources with the same label: the one created later gets " (2)" (or the next free number).
 
 ## 4. Calculations (pure functions)
 

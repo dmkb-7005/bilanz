@@ -19,7 +19,12 @@ import {
 import { db } from '../db/db';
 import { withDefaults } from '../db/meta';
 import { lockReason as computeLockReason } from '../domain/autolock';
+import { carryOver, clearBalance, renameDevice, setBalance, setMonthNote } from '../domain/entries';
+import { applyImport, type Decision, type ImportPlan } from '../domain/importPlan';
+import { valueFromKeypad } from '../domain/keypad';
+import { monthOf } from '../domain/months';
 import { defaultDeviceName, emptyPayload, ensureDevice, type Payload } from '../domain/records';
+import { addSource, deleteSource, moveSource, reorderSources, updateSource, type SourceInput } from '../domain/sources';
 import { applyRestore } from '../domain/restore';
 import { fileVersion, integrateRemote } from '../sync/syncEngine';
 
@@ -59,6 +64,23 @@ interface VaultApi {
    * payload. Encrypts and stores it; sync follows. The editing actions of phase 2 are built on this.
    */
   update: <T>(change: (payload: Payload, deviceId: string, now: Date) => { payload: Payload; result: T }) => Promise<T>;
+  /** Sources (SCOPE §5.5). Returns the new source's id. */
+  addSource: (input: SourceInput) => Promise<string>;
+  updateSource: (id: string, input: SourceInput) => Promise<void>;
+  /** Only without values; returns the undo. */
+  deleteSource: (id: string) => Promise<() => Promise<void>>;
+  moveSource: (id: string, direction: -1 | 1) => Promise<void>;
+  reorderSources: (ids: readonly string[]) => Promise<void>;
+  /** Month-end (SCOPE §5.2): the keypad expression is evaluated here; false when it doesn't evaluate. */
+  setBalance: (sourceId: string, month: string, expression: string) => Promise<boolean>;
+  /** "Same as last month"; false when the previous month has no value. */
+  carryOver: (sourceId: string, month: string) => Promise<boolean>;
+  /** Clears a value; returns the undo. */
+  clearBalance: (sourceId: string, month: string) => Promise<() => Promise<void>>;
+  setMonthNote: (month: string, text: string) => Promise<void>;
+  renameDevice: (name: string) => Promise<void>;
+  /** CSV import: one write, one sync. */
+  applyImport: (plan: Extract<ImportPlan, { ok: true }>, decisions: ReadonlyMap<string, Decision>) => Promise<{ created: number; imported: number; replaced: number }>;
   changePassword: (current: string, next: string) => Promise<void>;
   /** Settings › New recovery key: nothing changes until commitRecoveryKey. */
   prepareRecoveryKey: (password: string) => Promise<{ file: VaultFile; recoveryKey: string; createdAt: Date }>;
@@ -234,6 +256,38 @@ export function VaultProvider({ children }: { children: ReactNode }) {
       },
       lock,
       update: (change) => mutate(change),
+      addSource: (input) => mutate((data, device, now) => {
+        const r = addSource(data, input, device, now);
+        return { payload: r.payload, result: r.source.id };
+      }),
+      updateSource: (id, input) => mutate((data, device, now) => ({ payload: updateSource(data, id, input, device, now), result: undefined })),
+      deleteSource: (id) => mutate((data, device, now) => {
+        const r = deleteSource(data, id, device, now);
+        const undo = () => mutate((current) => ({ payload: r.undo(current, new Date()), result: undefined }));
+        return { payload: r.payload, result: undo };
+      }),
+      moveSource: (id, direction) => mutate((data, device, now) => ({ payload: moveSource(data, id, direction, device, now), result: undefined })),
+      reorderSources: (ids) => mutate((data, device, now) => ({ payload: reorderSources(data, ids, device, now), result: undefined })),
+      setBalance: (sourceId, month, expression) => mutate((data, device, now) => {
+        const value = valueFromKeypad(expression);
+        if (!value) return { payload: data, result: false };
+        return { payload: setBalance(data, sourceId, month, value, device, now, monthOf(now)), result: true };
+      }),
+      carryOver: (sourceId, month) => mutate((data, device, now) => {
+        const payload = carryOver(data, sourceId, month, device, now, monthOf(now));
+        return payload ? { payload, result: true } : { payload: data, result: false };
+      }),
+      clearBalance: (sourceId, month) => mutate((data, device, now) => {
+        const r = clearBalance(data, sourceId, month, device, now);
+        const undo = () => mutate((current) => ({ payload: r.undo(current, new Date()), result: undefined }));
+        return { payload: r.payload, result: undo };
+      }),
+      setMonthNote: (month, text) => mutate((data, device, now) => ({ payload: setMonthNote(data, month, text, device, now), result: undefined })),
+      renameDevice: (name) => mutate((data, device, now) => ({ payload: renameDevice(data, device, name, now), result: undefined })),
+      applyImport: (plan, decisions) => mutate((data, device, now) => {
+        const r = applyImport(data, plan, decisions, device, now, monthOf(now));
+        return { payload: r.payload, result: { created: r.created, imported: r.imported, replaced: r.replaced } };
+      }),
       changePassword: (current, next) =>
         serial(async () => {
           const s = session.current;
@@ -288,7 +342,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
           serial(async () => {
             const s = session.current;
             if (!s) throw new Error('The vault is locked');
-            const merged = await integrateRemote(s, payloadRef.current, remote);
+            const merged = await integrateRemote(s, payloadRef.current, remote, deviceIdRef.current ?? (await readDeviceId()));
             if (!merged.localChanged) return { uploadNeeded: merged.uploadNeeded };
             const sealed = withKeyset(await sealPayload(s, merged.payload), merged.keyset);
             await writeFile(sealed);

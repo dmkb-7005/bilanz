@@ -1,6 +1,7 @@
 import { fromUtf8, utf8 } from '../crypto/bytes';
 import { decryptWithSession, parseVaultFile, type Keyset, type VaultFile, type VaultSession } from '../crypto/vaultFile';
 import { mergePayloads } from '../domain/merge';
+import { repair } from '../domain/repair';
 import type { Payload } from '../domain/records';
 import { dropboxContentHash } from './contentHash';
 import { DropboxError, VAULT_PATH, type DropboxApi, type RemoteMeta } from './dropboxClient';
@@ -30,16 +31,21 @@ function newerKeyset(local: Keyset, remote: Keyset): Keyset {
   return remote.id < local.id ? remote : local;
 }
 
-/** Merges another copy of the same vault into the open one (record by record, keyset by date). */
-export async function integrateRemote(session: VaultSession, local: Payload, remote: VaultFile): Promise<Integrated> {
+/**
+ * Merges another copy of the same vault into the open one (record by record, keyset by date), then repairs
+ * rules between records that edits on two devices can break (domain/repair.ts).
+ */
+export async function integrateRemote(session: VaultSession, local: Payload, remote: VaultFile, deviceId: string, now: Date = new Date()): Promise<Integrated> {
   const { payload } = await decryptWithSession(session, remote);
   const merged = mergePayloads(local, payload);
+  const repaired = repair(merged.merged, deviceId, now);
+  const fixed = repaired !== merged.merged;
   const keyset = newerKeyset(session.file.keyset, remote.keyset);
   return {
-    payload: merged.merged,
+    payload: repaired,
     keyset,
-    localChanged: merged.localChanged || keyset.id !== session.file.keyset.id,
-    uploadNeeded: merged.remoteChanged || keyset.id !== remote.keyset.id,
+    localChanged: merged.localChanged || fixed || keyset.id !== session.file.keyset.id,
+    uploadNeeded: merged.remoteChanged || fixed || keyset.id !== remote.keyset.id,
   };
 }
 

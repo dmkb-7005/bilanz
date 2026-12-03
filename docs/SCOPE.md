@@ -141,6 +141,7 @@ Installable, fully offline after the first load, `orientation: any`. **Approved-
 
 - **v0.1.0 (scaffold, phase 1):** built from PassMan's code. Welcome, Create, Join from Dropbox, Unlock, Recover, Restore, Change password, New recovery key, Settings (Dropbox, backup, security, storage, version) work as in PassMan. The vault holds the Bilanz payload (sources, balances, month notes, devices); each device lists itself on first unlock. Overview, Month-end and Graph are placeholders (Overview shows record counts and devices). Laptop rail, full width for Overview and Graph from 900 px. Placeholder icons from the playbook starter.
 - **v0.1.1:** Done screen no longer offers a Chrome import; explanatory hints removed throughout (see Decisions).
+- **v0.2.0 (phase 2, logic only):** all calculations and editing rules as pure, tested functions (`domain/`): keypad and money (from Xpence) with laptop keys, audit fields, sources, Month-end edits, month table with totals and changes, forecast, chart axes, CSV import (checked with the user's sample: 11 sources, 22 values, Total matches), repair after sync. The vault offers them as actions. No new screens yet.
 - **Not yet:** Sources, Month-end entry, Overview table, Graph, CSV import, device rename, backup reminder setting.
 
 ## 11. Decisions

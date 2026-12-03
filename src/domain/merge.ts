@@ -3,8 +3,8 @@ import type { Collection, Payload, Versioned } from './records';
 /*
  * Merge of two versions of the vault, record by record and collection by collection (docs/DATA-MODEL.md §3).
  * The later `updatedAt` wins; tombstones take part like any other version. Equal timestamps with different
- * content are resolved the same way on every device. Cross-record repairs (a balance whose source was deleted
- * elsewhere, duplicate labels) are added with the Sources screens in phase 2.
+ * content are resolved the same way on every device. Rules between records are repaired afterwards
+ * (domain/repair.ts, called by the sync engine).
  */
 
 /** JSON with sorted keys, so equal records always compare equal. */

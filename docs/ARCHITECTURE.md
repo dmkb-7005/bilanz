@@ -51,8 +51,10 @@ src/
     keypad.ts           keypad key handling, amount view                                   ← Xpence
     months.ts           YYYY-MM arithmetic, ranges, labels, default Month-end month         new
     records.ts          types + Zod schemas: Source, Balance, MonthNote, Device, Tombstone new
-    audit.ts            stamp(record, deviceId, now, previous) → audit fields, nextTimestamp new
-    sources.ts          label rules, active range checks, delete/close rules, colour pick   new
+    audit.ts            created / changed / deleted / undeleted: audit fields on every change new
+    sources.ts          label rules, active range checks, add/edit/delete/reorder, colour   new
+    entries.ts          set / carry over / clear a balance, month note, device name         new
+    repair.ts           rules between records after a merge (DATA-MODEL §3)                 new
     ledger.ts           month table: totals, completeness, deltas (€ and %), 12-month change new
     forecast.ts         least-squares trend over the last N points, projection             new
     chartScale.ts       nice axis ticks, scales, path building for the SVG chart           new
@@ -112,7 +114,7 @@ As PassMan: export = the encrypted vault file (`bilanz-backup-YYYY-MM-DD.json.tx
 - Repo `dmkb-7005/bilanz` (public), served at `https://dmkb-7005.github.io/bilanz/`, Vite `base: '/bilanz/'`.
 - Deploy workflow from PassMan (Actions pinned to SHAs, `version.json` with build metadata). `github-pages` environment with required reviewer = the user.
 - CSP as PassMan: `connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com`, `script-src 'self' 'wasm-unsafe-eval'`.
-- Manifest: name "Bilanz", `orientation: any`, theme/background `#1a1f2b`, icons any + maskable: the Bilanz "Night ridge" icon (canvas: https://claude.ai/artifact/2AV9bh9FJsn4pF4Jvssst9), shortcut **Enter month-end balances** → `./#/month-end`.
+- Manifest: name "Bilanz", `orientation: any`, theme/background `#1a1f2b`, icons any + maskable (new Bilanz icon, designed later; placeholder until then), shortcut **Enter month-end balances** → `./#/month-end`.
 
 ## 7. Build phases
 
