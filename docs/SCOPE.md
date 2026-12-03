@@ -140,6 +140,7 @@ Installable, fully offline after the first load, `orientation: any`. **Approved-
 ## 10. Status
 
 - **v0.1.0 (scaffold, phase 1):** built from PassMan's code. Welcome, Create, Join from Dropbox, Unlock, Recover, Restore, Change password, New recovery key, Settings (Dropbox, backup, security, storage, version) work as in PassMan. The vault holds the Bilanz payload (sources, balances, month notes, devices); each device lists itself on first unlock. Overview, Month-end and Graph are placeholders (Overview shows record counts and devices). Laptop rail, full width for Overview and Graph from 900 px. Placeholder icons from the playbook starter.
+- **v0.1.1:** the Bilanz app icon ("Night ridge": a balance line along the night ridges that dips, climbs higher and ends at this month's dot, with a dotted green forecast) replaces the placeholder icons: `icon`, `icon-maskable`, `apple-touch-icon` (SVG + PNG) and `favicon-32`. The shortcut icon stays the playbook's.
 - **Not yet:** Sources, Month-end entry, Overview table, Graph, CSV import, device rename, backup reminder setting.
 
 ## 11. Decisions

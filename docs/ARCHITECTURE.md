@@ -112,7 +112,7 @@ As PassMan: export = the encrypted vault file (`bilanz-backup-YYYY-MM-DD.json.tx
 - Repo `dmkb-7005/bilanz` (public), served at `https://dmkb-7005.github.io/bilanz/`, Vite `base: '/bilanz/'`.
 - Deploy workflow from PassMan (Actions pinned to SHAs, `version.json` with build metadata). `github-pages` environment with required reviewer = the user.
 - CSP as PassMan: `connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com`, `script-src 'self' 'wasm-unsafe-eval'`.
-- Manifest: name "Bilanz", `orientation: any`, theme/background `#1a1f2b`, icons any + maskable (new Bilanz icon, designed later; placeholder until then), shortcut **Enter month-end balances** → `./#/month-end`.
+- Manifest: name "Bilanz", `orientation: any`, theme/background `#1a1f2b`, icons any + maskable: the Bilanz "Night ridge" icon (canvas: https://claude.ai/artifact/2AV9bh9FJsn4pF4Jvssst9), shortcut **Enter month-end balances** → `./#/month-end`.
 
 ## 7. Build phases
 

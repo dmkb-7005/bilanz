@@ -28,7 +28,7 @@ See `docs/ARCHITECTURE.md` §1.
 
 ## Decisions after approval
 
-- (none yet)
+- 2026-12-03: app icon is "Night ridge, deeper dip" from the icon canvas (https://claude.ai/artifact/2AV9bh9FJsn4pF4Jvssst9). Sources in `public/icons/*.svg`; PNGs rendered from them with `rsvg-convert`.
 
 ## How to hand over work
 
