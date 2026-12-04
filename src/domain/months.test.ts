@@ -1,4 +1,4 @@
-import { addMonths, defaultMonthEnd, monthDiff, monthLabel, monthOf, nextMonth, prevMonth } from './months';
+import { addMonths, defaultMonthEnd, monthDiff, monthLabel, monthOf, monthShort, nextMonth, prevMonth, rangeLabel } from './months';
 
 describe('months', () => {
   it('formats a date as YYYY-MM in local time', () => {
@@ -20,5 +20,13 @@ describe('months', () => {
     expect(monthLabel('2026-11')).toBe('November 2026');
     expect(defaultMonthEnd(new Date(2026, 11, 3))).toBe('2026-11');
     expect(defaultMonthEnd(new Date(2027, 0, 15))).toBe('2026-12');
+  });
+});
+
+describe('month labels', () => {
+  it('writes short months and ranges with non-breaking hyphens', () => {
+    expect(monthShort('2026-11')).toBe('11‑2026');
+    expect(rangeLabel('2019-03', null)).toBe('since 03‑2019');
+    expect(rangeLabel('2019-03', '2024-08')).toBe('03‑2019 – 08‑2024');
   });
 });

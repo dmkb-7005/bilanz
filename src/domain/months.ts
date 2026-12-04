@@ -41,3 +41,13 @@ export function monthLabel(m: string): string {
 export function defaultMonthEnd(today: Date): string {
   return prevMonth(monthOf(today));
 }
+
+/** "11‑2026" with a non-breaking hyphen, for tight places (playbook §7). */
+export function monthShort(m: string): string {
+  return `${m.slice(5, 7)}‑${m.slice(0, 4)}`;
+}
+
+/** "since 03‑2019" / "03‑2019 – 08‑2024": a source's active range in words. */
+export function rangeLabel(firstMonth: string, lastMonth: string | null): string {
+  return lastMonth === null ? `since ${monthShort(firstMonth)}` : `${monthShort(firstMonth)} – ${monthShort(lastMonth)}`;
+}

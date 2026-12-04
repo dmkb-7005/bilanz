@@ -1,0 +1,85 @@
+/* Sources (Settings › Sources): list and add/edit form. Built in the existing style, no canvas (design/README). */
+.sourcesGroup { overflow: hidden; }
+.sourceRow { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 0 4px 0 16px; }
+.sourceRow + .sourceRow { border-top: 1px solid var(--glass-border); }
+.sourceMain {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  color: var(--text);
+  font-family: var(--font-ui);
+  text-align: left;
+  background: transparent;
+  border: 0;
+}
+.sourceDot { flex: none; width: 12px; height: 12px; border-radius: 6px; }
+.sourceText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sourceLabel { font-size: 15px; line-height: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sourceSub { font-size: 13px; line-height: 18px; color: var(--muted); }
+.sourceClosed .sourceLabel { color: var(--text-2); }
+.closedBadge { color: var(--text-2); }
+.moveButton {
+  flex: none;
+  width: 44px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 22px;
+}
+.moveButton:disabled { color: var(--faint); opacity: 0.4; }
+.sourcesEmpty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 32px 16px; color: var(--muted); font-size: 15px; }
+
+.swatches { display: grid; grid-template-columns: repeat(6, 48px); gap: 8px; }
+.swatch {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #0b1a2e;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15);
+}
+.swatchOn { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+.monthRow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.monthInput { color-scheme: dark; }
+.clearMonth {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 20px;
+}
+.noteArea {
+  width: 100%;
+  min-height: 88px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 22px;
+  background: var(--surface);
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  resize: vertical;
+}
+.noteArea:focus { outline: none; border-color: var(--accent); }
+.deletePill { height: 40px; margin-right: 8px; padding: 0 16px; font-size: 14px; border-radius: 20px; }
+.openButton { flex: 1; height: 100%; padding: 0; color: var(--muted); font-family: var(--font-ui); font-size: 16px; text-align: left; background: transparent; border: 0; }
