@@ -181,7 +181,7 @@ Windows‑1252 (`€` = byte `0x80`), `;`, CRLF, a plain space before `€`.
 
 Month names: German (`Januar … Dezember`, `Jän`, `März`/`Maerz`/`Mrz`, 3-letter abbreviations with or without a dot) and English (`January … December`, 3-letter). The day is ignored. A row whose month can't be read is skipped and listed ("Row 14: '31. Juno 2021' isn't a month").
 
-**Amount** (`domain/importPlan.parseAmount`): remove `€`, `EUR`, spaces and non-breaking spaces; a leading `-` or `−` (or a trailing `-`) = negative; `.` = thousands separator, `,` = decimal comma (at most 2 decimals; `12.345` = twelve thousand three hundred forty-five). An empty cell or a lone `-` = no value. Anything else = the cell is skipped and listed.
+**Amount** (`domain/importPlan.parseAmount`): remove `€`, `EUR`, spaces and non-breaking spaces; a leading `-` or `−` (or a trailing `-`) = negative; `.` = thousands separator, `,` = decimal comma (at most 2 decimals; `12.345` = twelve thousand three hundred forty-five). An empty cell or a lone `-` in an imported column = **€0,00** (decided 2026-12-04), except in a month outside an existing source's active range (stays empty, so a closed source isn't reopened by zeros); the summary shows how many cells were filled. Anything else = the cell is skipped and listed.
 
 **Check total:** if a Total column is present, for every row `Σ imported values ≠ Total` (exact, in cents) is listed as a warning with both figures. The Delta column is not checked (it depends on the previous row and is recomputed by Bilanz anyway).
 

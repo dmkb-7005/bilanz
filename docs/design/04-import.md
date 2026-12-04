@@ -7,6 +7,7 @@
 > - Skipped columns other than Total read "Skipped"; Total reads "Total · used as check". The Total check is off while Total is switched to Import.
 > - With nothing new and nothing different, the primary reads "Nothing new to import" (disabled).
 > - Done: "Imported N values" counts new and replaced values; the breakdown lists only parts that aren't zero.
+> - v0.5.1: empty cells are imported as €0,00 (not outside an existing source's range); the summary adds a muted line "N empty cells imported as €0,00".
 
 ## Design system
 

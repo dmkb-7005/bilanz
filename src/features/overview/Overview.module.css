@@ -184,3 +184,26 @@ button.ovPinMonth:hover .ovMonth { color: var(--accent); }
   .ovTotalsData { height: 56px; }
 }
 .ovSecondary, .ovSecondary:hover { color: var(--text); background: var(--surface-2); }
+
+/* ---------- table tone "light" (design 01, changed 2026-12-04): solid card, softer contrast ---------- */
+.ovTableCard {
+  --tbl-text: #dce1ea;
+  --tbl-muted: #a9b1c1;
+  --tbl-divider: rgba(255, 255, 255, 0.07);
+  color: var(--tbl-text);
+  background: #343d4f;
+  border-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.ovTableCard .muted, .ovTableCard .flat, .ovTableCard .approx, .ovTableCard .ovTotalsGap, .ovTableCard .ovNoteButton { color: var(--tbl-muted); }
+.ovTableCard .ovTotalsRow { color: var(--tbl-text); }
+.ovTableCard .ovTotalsHead { color: #bcc3d0; background: #3c4659; }
+.ovTableCard .ovTotalsData, .ovTableCard .ovTotalsGap { border-top-color: var(--tbl-divider); }
+.ovTableCard .ovChevron { color: var(--tbl-muted); }
+.ovTableCard .ovSrcData > *, .ovTableCard .ovSrcGap > * { border-top-color: var(--tbl-divider); }
+.ovTableCard .ovSrcHead > *, .ovTableCard .ovSrcHead .ovPinMonth, .ovTableCard .ovSrcHead .ovPinTotal { color: #bcc3d0; background: #414b5f; }
+.ovTableCard .ovPinMonth, .ovTableCard .ovPinTotal { color: var(--tbl-text); background: #394254; }
+.ovTableCard .ovPinTotal { border-right-color: #46506a; }
+.ovTableCard .ovSrcHeader { color: #bcc3d0; }
+.ovTableCard .ovScroll::-webkit-scrollbar-thumb { background: #5a6478; }

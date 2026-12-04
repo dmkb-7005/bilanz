@@ -108,7 +108,7 @@ Cards, in this order:
 - Read in the app, in memory only (max 5 MB); never stored. The user's Excel export works **as saved, without editing** (see DATA-MODEL §7 for the exact rules):
   - encoding UTF‑8 (with or without BOM) or Windows‑1252 (Excel's default; its `€` is byte `0x80`), separator `;` (also `,` or tab), CRLF or LF;
   - month column: German dates as Excel writes them (`31. Januar 2020`, `29. Februar 2020`), also `31.01.2020`, `Januar 2020`, `01/2020`, `2020-01`, English month names. Only month and year count, the day is ignored;
-  - amounts in German format with or without `€`: `12.345,00 €`, `-1.234,50`, `0,00 €`. An empty cell = no value; `0,00` = a balance of zero.
+  - amounts in German format with or without `€`: `12.345,00 €`, `-1.234,50`, `0,00 €`. An empty cell is imported as €0,00 (except outside an existing source's active range); the summary says how many cells were filled.
 - **Columns:** every column after the month becomes a source, except columns the user switches to **Skip** in the summary. Columns named `Total`, `Gesamt`, `Summe` or starting with `Delta` are set to Skip automatically. A skipped **Total** column is used as a **check**: rows where the imported values don't add up to it are listed (warning, not a blocker).
 - **Summary:** months found (first–last), columns matched to existing sources (by label, ignoring case and accents), new columns (become new sources, first/last month from their first/last value), skipped columns, values new / identical / different, Total check result, cells and rows skipped with the reason (row number and column).
 - **Differences review** (only values that differ from what's stored): Keep existing · Use imported, per value or "Apply to all remaining", in the playbook's long-review-list pattern.
@@ -146,6 +146,7 @@ Installable, fully offline after the first load, `orientation: any`. **Approved-
 - **v0.4.0:** Overview as designed (design 01): hero with total, change and 12-month change, Totals / All sources table with sticky columns, incomplete months, notes and audit tooltips; full width on laptop and tablet.
 - **v0.5.0:** Month-end (keypad beside the list on the laptop with keyboard entry, docked on the tablet; carry-over, clear with Undo, month note, complete card), Graph (series chips and sheet, periods incl. Custom, linear forecast, SVG chart with crosshair, legend), Import from CSV (summary with Import/Skip per column and Total check, differences review, done) as designed (designs 02–04). All SCOPE screens now exist.
 - Also in v0.5.0: Settings › Backup › **Backup reminder** (7 · 14 · 30 · 90 days · Never).
+- **v0.5.1:** Overview table in the light tone; CSV import fills empty cells with €0,00.
 - **Next:** device checks on laptop and tablet (phase 5), then cleanup and v1.0.0 (phase 6).
 
 ## 11. Decisions
@@ -154,4 +155,6 @@ Installable, fully offline after the first load, `orientation: any`. **Approved-
 - 2026-12-03: answers to the first questions: encrypted variant reusing PassMan; laptop + Android tablet only; approved-build gate; € only; free sources with unique labels, no types; source lifecycle (first/last month); missing values make a month incomplete; optional note per month; Xpence keypad, carry-over per source only; audit attributes without history; full-width Overview and Graph on the laptop; linear trend forecast over the last N months; hand-written SVG chart; Overview opens first; wide CSV import; reuse PassMan's Dropbox app with a separate file name.
 - 2026-12-03: the monthly entry tab is called **Month-end** (replaces the proposed "Record"); shortcut "Enter month-end balances", route `#/month-end`.
 - 2026-12-03: CSV import follows the user's Excel export (`BilanzSample.csv`): Windows‑1252, `;`, German long dates in the first column, German amounts with `€`, `Total` and `Delta prev Month` columns skipped, `Total` used as a check. The file needs no editing before import.
+- 2026-12-04: CSV import: an empty cell is a balance of **€0,00** (replaces "empty = no value"); not outside an existing source's active range.
+- 2026-12-04: Overview table in the lighter "light" tone (design 01, Table tone).
 - 2026-12-03: **Minimal hints.** One user who knows the app: no explanatory leads, tips or info notes. Only titles, labels, values, errors, and warnings before something that can't be undone (replacing a vault, a new recovery key, "shown only now"). Applies to all future screens and design briefs (replaces the PassMan copy style).

@@ -101,13 +101,13 @@ describe('import plan', () => {
     if (!a.ok) throw new Error(a.problem);
     const plan = planImport(a, new Map(), p);
     if (!plan.ok) throw new Error(plan.problem);
-    expect(plan).toMatchObject({ firstMonth: '2020-01', lastMonth: '2020-03', months: 3, counts: { new: 6, identical: 1, different: 1 }, totalChecked: true });
+    expect(plan).toMatchObject({ firstMonth: '2020-01', lastMonth: '2020-03', months: 3, counts: { new: 7, identical: 1, different: 1 }, totalChecked: true, filledZeros: 1 });
     // March: -150 + 2000 = 1850, the file's Total says 1900
     expect(plan.totalMismatches).toEqual([{ line: 4, month: '2020-03', sum: 1_850_00, total: 1_900_00 }]);
     expect(plan.values.find((v) => v.status === 'different')).toMatchObject({ key: '1:2020-03', cents: -150_00, existing: -100_00 });
     expect(plan.sources.map((s) => [s.label, s.sourceId, s.firstMonth, s.lastMonth, s.widenTo, s.values])).toEqual([
       ['Giro', 'src-giro', '2020-02', null, { firstMonth: '2020-01', lastMonth: null }, 3],
-      ['Cash', null, '2020-01', '2020-02', null, 2],
+      ['Cash', null, '2020-01', null, null, 3], // March is empty in the file: imported as €0,00
       ['Stock', null, '2020-01', null, null, 3],
     ]);
   });
@@ -124,7 +124,8 @@ describe('import plan', () => {
     if (!plan.ok) throw new Error(plan.problem);
     let n = 0;
     const keep = applyImport(p, plan, new Map(), DEVICE_A, NOW, CURRENT, () => `new-${++n}`);
-    expect(keep).toMatchObject({ created: 2, imported: 7, replaced: 0 });
+    expect(keep).toMatchObject({ created: 2, imported: 8, replaced: 0 });
+    expect(live<Balance>(keep.payload.balances).find((b) => b.month === '2020-03' && b.sourceId === sourceIdByLabel(keep.payload, 'Cash'))).toMatchObject({ amountCents: 0, origin: 'imported' });
     expect(live<Source>(keep.payload.sources).find((s) => s.id === 'src-giro')).toMatchObject({ firstMonth: '2020-01' });
     const stock = sourceIdByLabel(keep.payload, 'Stock')!;
     expect(live<Balance>(keep.payload.balances).filter((b) => b.sourceId === stock).map((b) => [b.month, b.amountCents, b.origin, b.expression])).toEqual([
@@ -134,6 +135,20 @@ describe('import plan', () => {
     const use = applyImport(p, plan, new Map([['1:2020-03', 'use']]), DEVICE_A, NOW, CURRENT, () => `n-${++n}`);
     expect(use.replaced).toBe(1);
     expect(live<Balance>(use.payload.balances).find((b) => b.id === 'src-giro:2020-03')).toMatchObject({ amountCents: -150_00, origin: 'imported', updatedBy: DEVICE_A });
+  });
+
+  it('fills empty cells with €0,00, but not outside an existing source’s range', () => {
+    const at = '2020-01-01T00:00:00.000Z';
+    const p = payloadOf({ sources: [source('Cash', at, { firstMonth: '2020-01', lastMonth: '2020-02' })] });
+    const a = analyseImport([['Month', 'Cash', 'New'], ['Jan 2020', '', '5,00'], ['Feb 2020', '1,00', ''], ['Mar 2020', '', '']], p, CURRENT);
+    if (!a.ok) throw new Error(a.problem);
+    const plan = planImport(a, new Map(), p);
+    if (!plan.ok) throw new Error(plan.problem);
+    expect(plan.values.map((v) => [v.column, v.month, v.cents])).toEqual([
+      [1, '2020-01', 0], [2, '2020-01', 500], [1, '2020-02', 100], [2, '2020-02', 0], [2, '2020-03', 0],
+    ]);
+    expect(plan.filledZeros).toBe(3);
+    expect(plan.sources.find((x) => x.label === 'Cash')!.widenTo).toBeNull();
   });
 
   it('lets the user switch columns between import and skip', () => {

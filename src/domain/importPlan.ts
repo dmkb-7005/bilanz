@@ -48,7 +48,7 @@ export function parseMonth(cell: string): string | null {
 
 export type AmountCell = { kind: 'value'; cents: number } | { kind: 'empty' } | { kind: 'invalid' };
 
-/** German amounts: `12.345,00 €`, `-1.234,5`, `0,00`; empty or a lone `-` = no value. */
+/** German amounts: `12.345,00 €`, `-1.234,5`, `0,00`; empty or a lone `-` = empty (the plan imports it as €0,00). */
 export function parseAmount(cell: string): AmountCell {
   let s = cell.replace(/€|EUR/gi, '').replace(/[\s  ]/g, '');
   if (s === '' || s === '-' || s === '−') return { kind: 'empty' };
@@ -188,6 +188,8 @@ export type ImportPlan =
       values: PlannedValue[];
       counts: { new: number; identical: number; different: number };
       skippedCells: SkippedCell[];
+      /** empty cells imported as €0,00 */
+      filledZeros: number;
       totalMismatches: TotalMismatch[];
       /** a Total column was found and checked */
       totalChecked: boolean;
@@ -210,14 +212,22 @@ export function planImport(a: Extract<ImportAnalysis, { ok: true }>, roles: Read
   const skippedCells: SkippedCell[] = [];
   const totalMismatches: TotalMismatch[] = [];
   const perColumn = new Map<number, string[]>();
+  const byId = new Map(sortedSources(p).map((s) => [s.id, s]));
+  let filledZeros = 0;
   // the Total column checks the sum only while it is skipped
   const totalColumn = a.totalColumn !== null && (roles.get(a.totalColumn) ?? 'skip') === 'skip' ? a.totalColumn : null;
   for (const row of a.rows) {
     let sum = 0;
     for (const c of columns) {
       const text = row.cells[c.index] ?? '';
-      const amount = parseAmount(text);
-      if (amount.kind === 'empty') continue;
+      let amount = parseAmount(text);
+      if (amount.kind === 'empty') {
+        // an empty cell is a balance of €0,00 (user decision 2026-12-04), except outside an existing source's range
+        const existing = c.sourceId ? byId.get(c.sourceId) : undefined;
+        if (existing && !isActive(existing, row.month)) continue;
+        amount = { kind: 'value', cents: 0 };
+        filledZeros++;
+      }
       if (amount.kind === 'invalid') {
         skippedCells.push({ line: row.line, header: c.header || `Column ${c.index + 1}`, text });
         continue;
@@ -239,7 +249,6 @@ export function planImport(a: Extract<ImportAnalysis, { ok: true }>, roles: Read
       if (total.kind === 'value' && total.cents !== sum) totalMismatches.push({ line: row.line, month: row.month, sum, total: total.cents });
     }
   }
-  const byId = new Map(sortedSources(p).map((s) => [s.id, s]));
   const sources: PlannedSource[] = columns.map((c) => {
     const months = perColumn.get(c.index) ?? [];
     const first = months[0] ?? firstMonth;
@@ -256,7 +265,7 @@ export function planImport(a: Extract<ImportAnalysis, { ok: true }>, roles: Read
   });
   const counts = { new: 0, identical: 0, different: 0 };
   for (const v of values) counts[v.status]++;
-  return { ok: true, firstMonth, lastMonth, months: a.rows.length, sources, values, counts, skippedCells, totalMismatches, totalChecked: totalColumn !== null };
+  return { ok: true, firstMonth, lastMonth, months: a.rows.length, sources, values, counts, skippedCells, filledZeros, totalMismatches, totalChecked: totalColumn !== null };
 }
 
 // ---------- apply ----------

@@ -2,9 +2,11 @@
 
 > Status: designed (2026-12-04) · [canvas](https://claude.ai/artifact/AbrDgXVfkdjkkXhTxzBXc5) · **implemented in v0.4.0 (2026-12-04)**
 >
+> **Changed after implementation (2026-12-04):** the table card uses the lighter "light" tone (see "Table tone" under Design decisions). **Implemented in v0.5.1.**
+>
 > Implementation notes and deviations:
 > - Sync chip: the existing one from PassMan (30 px, "Synced" / "Not synced" …), not redrawn at 36 px.
-> - Empty state: "Import history from CSV" is left out until the Import screen exists. With sources but no values yet, the card says "No values yet" with **Enter month-end balances**.
+> - Empty state: with sources but no values yet, the card says "No values yet" with **Enter month-end balances** (and the import button).
 > - A change of exactly €0 shows `±€0,00` in muted, without an arrow.
 > - Hero "≈" whenever this or the previous month is incomplete (the change compares two months); the amber badge only when the latest month itself is incomplete.
 > - All sources: the Month cell is the link to Month-end (the row itself holds the hover cells). Audit tooltip on hover (laptop) or a 0.5 s long-press (tablet); the note icon shows its note on hover or tap.
@@ -97,7 +99,7 @@ November 2026 per source: Account 1 €14.526,00 (+€312,40), Debit 1 €0,00, 
 
 ## Design decisions (from the canvas)
 
-Canvas: [Bilanz – Overview](https://claude.ai/artifact/AbrDgXVfkdjkkXhTxzBXc5), designed 2026-12-04. Boards: 1 Laptop Totals · 2 Laptop All sources (audit tooltip) · 2b All sources scrolled right (closed source) · 3 Latest month incomplete · 4 Tablet portrait · 5 Empty. All boards mount one `Overview` component whose Tweaks switch device, view and states.
+Canvas: [Bilanz – Overview](https://claude.ai/artifact/AbrDgXVfkdjkkXhTxzBXc5), designed 2026-12-04. Boards: 1 Laptop Totals · 2 Laptop All sources (audit tooltip) · 2b All sources scrolled right (closed source) · 3 Latest month incomplete · 4 Tablet portrait · 5 Empty, plus a comparison row of the table tones (soft · light). All boards mount one `Overview` component whose Tweaks switch device, view, states and table tone.
 
 **Out of scope:** the left rail and the bottom bar are drawn only as context. They are already implemented and stay as they are.
 
@@ -117,16 +119,33 @@ Canvas: [Bilanz – Overview](https://claude.ai/artifact/AbrDgXVfkdjkkXhTxzBXc5)
 **View switch**
 - Right-aligned, 14 px above the table: 44 px pill (`#232A39`, 1 px `#343D50`, 2 px inset) with two 38 px segments "Totals" · "All sources"; the selected one is filled accent with on-accent text (14/600), the other `#B4BCCA`.
 
-**Totals table** (glass card, radius 20)
-- Sticky header row 44 px, `rgba(42,50,66,.9)`, labels 13/500 muted: Month · Total · Change · % (numbers right-aligned).
+**Table tone: light** (decided 2026-12-04, replaces the dark glass table, which had too much contrast)
+- Only the table card changes; the hero card and the background stay as above. The card is solid (no glass).
+
+| Token | Light (current) | Dark (before) |
+|---|---|---|
+| Card background | `#343D4F` | `rgba(35,42,57,.72)` |
+| Card border | `rgba(255,255,255,.08)` | `rgba(255,255,255,.06)` |
+| Header row | `#3C4659` | `rgba(42,50,66,.9)` |
+| Header labels | `#BCC3D0` | `#9AA3B5` / `#B4BCCA` |
+| Row dividers | `rgba(255,255,255,.07)` | `rgba(255,255,255,.06)` |
+| Text (values, months) | `#DCE1EA` | `#E6EAF2` |
+| Muted (no values, "—", note icon) | `#A9B1C1` | `#9AA3B5` |
+| Pinned block (All sources) | `#394254`, right border `#46506A` | `#222937`, `#343D50` |
+| Pinned / source header | `#414B5F` | `#2A3242` |
+
+- Text contrast on the card is about 8.5:1 (was about 14:1); muted labels ≥ 4.7:1. Positive, danger and amber keep their colours.
+
+**Totals table** (radius 20)
+- Sticky header row 44 px, labels 13/500: Month · Total · Change · % (numbers right-aligned).
 - Columns, laptop: `minmax(180px,1fr) 1.4fr 1.2fr 140px 32px`; tablet: `1fr 1.3fr 1.2fr 90px 24px`. The last column is a muted chevron: the whole row is a link to Month-end for that month.
-- Rows: 48 px laptop, 56 px tablet, 1 px `rgba(255,255,255,.06)` dividers. Month `11‑2026` in Space Grotesk 15/600; note icon (16 px, muted) after the month. Total Space Grotesk 15/600. Change 15/600 and % 14/500, both positive or danger with ▲/▼ and sign.
+- Rows: 48 px laptop, 56 px tablet, 1 px dividers. Month `11‑2026` in Space Grotesk 15/600; note icon (16 px, muted) after the month. Total Space Grotesk 15/600. Change 15/600 and % 14/500, both positive or danger with ▲/▼ and sign.
 - Incomplete month: amber "1 missing" badge (24 px pill) left of the total; its change and % are muted italic with "≈". "—" (muted) when the previous month has no values.
 - Month with no values: slim 36 px row, muted month and italic "No values".
 
 **All sources table**
-- Pinned block on the left, 310 px wide (`#222937`, 1 px `#343D50` right border and a soft shadow): Month (104 px) and Total (rest, right-aligned). The Total cell shows the change below the value (12/500, sign only, no arrow).
-- Source columns 128 px each, in the user's order, scrolling horizontally under the pinned block; a 6 px scrollbar at the bottom of the card. Header: colour dot (8 px) + label (13/500 `#B4BCCA`, right-aligned, ellipsis for long labels such as "Pending reimb.").
+- Pinned block on the left, 310 px wide (right border and a soft shadow): Month (104 px) and Total (rest, right-aligned). The Total cell shows the change below the value (12/500, sign only, no arrow).
+- Source columns 128 px each, in the user's order, scrolling horizontally under the pinned block; a 6 px scrollbar at the bottom of the card. Header: colour dot (8 px) + label (13/500, right-aligned, ellipsis for long labels such as "Pending reimb.").
 - Rows 56 px. Cell: value (Space Grotesk 15/600) with the change below (12/500, positive/danger); no change line when the value didn't change. Blank when the source isn't active; amber "—" on a faint amber tint (`rgba(242,179,75,.06)`) when active but missing.
 - Audit tooltip: `#2E3647`, radius 12, 13/18 text, shadow `0 8px 24px rgba(0,0,0,.45)`, just below the cell; the hovered cell gets a light accent tint (`rgba(61,155,255,.12)`).
 

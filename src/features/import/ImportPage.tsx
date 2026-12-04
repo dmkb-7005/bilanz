@@ -250,6 +250,10 @@ export function ImportPage() {
           </Note>
         ))}
 
+        {p && p.filledZeros > 0 && (
+          <div className={s.skippedList}><span>{plural(p.filledZeros, 'empty cell', 'empty cells')} imported as €0,00</span></div>
+        )}
+
         {(analysis.skippedRows.length > 0 || (p?.skippedCells.length ?? 0) > 0) && (
           <div className={s.skippedList}>
             <span className={s.skippedTitle}>Skipped</span>
