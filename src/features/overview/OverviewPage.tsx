@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formStyles } from '../../components/form/Form';
-import { ChevronRight, NoteIcon, PlusIcon, WarnIcon } from '../../components/icons';
+import { ChevronRight, NoteIcon, PlusIcon, UploadIcon, WarnIcon } from '../../components/icons';
 import { updateSettings, useSettings } from '../../db/meta';
 import { auditLine, formatChange, formatPct, formatSigned, trend } from '../../domain/display';
 import { deviceName } from '../../domain/entries';
@@ -53,6 +53,7 @@ export function OverviewPage() {
           ) : (
             <Link to="/month-end" className={formStyles.primary}>Enter month-end balances</Link>
           )}
+          <Link to="/settings/import" className={`${formStyles.primary} ${s.ovSecondary}`}><UploadIcon />Import history from CSV</Link>
         </div>
       </div>
     );

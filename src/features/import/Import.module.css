@@ -1,0 +1,101 @@
+/* Import history from CSV (design 04, canvas "Bilanz – Import from CSV"). Form screens, 560 px column. */
+.step { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; padding-right: 8px; }
+.fig { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* 1 · choose */
+.drop {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  background: transparent;
+  border: 1.5px dashed var(--border-dashed);
+  border-radius: 20px;
+}
+
+/* 2 · summary */
+.file { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.fileIcon { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: var(--accent); background: var(--info-bg); border-radius: 12px; }
+.fileText { min-width: 0; display: flex; flex-direction: column; }
+.fileName { font-size: 15px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileSub { font-size: 13px; line-height: 18px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fact { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 16px; }
+.factNum { font-size: 28px; line-height: 34px; font-weight: 700; }
+.factLabel { font-size: 13px; line-height: 18px; font-weight: 500; }
+.factNew { color: var(--positive); background: var(--positive-bg); }
+.factDiffer { color: var(--warn); background: var(--warn-bg); }
+.factMuted { color: var(--muted); background: var(--surface); }
+.sectionLabel { margin: 6px 0 -4px 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.columns { overflow: hidden; }
+.colRow { min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 16px; }
+.colRow + .colRow { border-top: 1px solid var(--glass-border); }
+.colText { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.colName { font-size: 15px; line-height: 22px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.colSkipped .colName { color: var(--muted); }
+.colBecomes { font-size: 13px; line-height: 18px; color: var(--muted); }
+.colExisting { color: var(--text-2); }
+.seg { flex: none; height: 36px; display: flex; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; }
+.segBtn {
+  height: 30px;
+  padding: 0 12px;
+  color: var(--text-2);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-radius: 15px;
+}
+.segImport[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); }
+.segSkip[aria-pressed='true'] { color: var(--text); background: var(--border-dashed); }
+.lines { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 18px; }
+.skippedList { display: flex; flex-direction: column; gap: 4px; padding: 0 4px; color: var(--muted); font-size: 13px; line-height: 18px; }
+.skippedTitle { font-weight: 600; }
+.textButton { align-self: flex-start; height: 44px; padding: 0 4px; color: var(--accent); font-family: var(--font-ui); font-size: 15px; font-weight: 600; background: transparent; border: 0; }
+
+/* 3 · review */
+.progressText { font-size: 15px; font-weight: 600; }
+.track { position: relative; height: 4px; margin-top: 6px; overflow: hidden; background: var(--border); border-radius: 2px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+.allRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.allLabel { margin-right: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.allButton { height: 40px; padding: 0 16px; color: var(--text); font-family: var(--font-ui); font-size: 14px; font-weight: 600; background: var(--surface-2); border: 0; border-radius: 20px; }
+.card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; }
+.cardUndecided { background: transparent; border: 1.5px dashed var(--border-dashed); }
+.cardHead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.cardName { min-width: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; overflow: hidden; }
+.cardMonth { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.notDecided { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.dot { flex: none; width: 10px; height: 10px; border-radius: 5px; }
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.valueBox { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--surface); border-radius: 14px; }
+.valueChosen { box-shadow: inset 0 0 0 2px var(--accent); }
+.valueLabel { font-size: 12px; font-weight: 500; color: var(--muted); }
+.valueNum { font-size: 18px; font-weight: 600; }
+.cardSeg { height: 44px; display: flex; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+.cardSegBtn { flex: 1; height: 38px; color: var(--text-2); font-family: var(--font-ui); font-size: 14px; font-weight: 600; background: transparent; border: 0; border-radius: 19px; }
+.cardSegBtn[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); }
+
+/* 4 · done */
+.hero { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 20px; text-align: center; }
+.heroIcon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; color: var(--positive); background: var(--positive-bg); border-radius: 28px; }
+.heroTitle { margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; }
+.heroSub { font-size: 15px; line-height: 22px; color: var(--text-2); }
+
+@media (max-width: 640px) {
+  .facts { grid-template-columns: 1fr; }
+}

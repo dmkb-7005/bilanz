@@ -143,6 +143,7 @@ describe('import plan', () => {
     const plan = planImport(a, roles, payloadOf());
     if (!plan.ok) throw new Error(plan.problem);
     expect(plan.sources.map((s) => s.label)).toEqual(['Giro', 'Stock', 'Total']);
+    expect(plan).toMatchObject({ totalChecked: false, totalMismatches: [] });
   });
 
   it('reports bad rows, cells, duplicate months, duplicate labels and future months', () => {

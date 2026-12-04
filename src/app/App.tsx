@@ -11,7 +11,10 @@ import { UnlockPage } from '../features/unlock/UnlockPage';
 import { CreateVaultPage } from '../features/welcome/CreateVaultPage';
 import { DonePage } from '../features/welcome/DonePage';
 import { DropboxJoinPage } from '../features/welcome/DropboxJoinPage';
+import { ImportPage } from '../features/import/ImportPage';
 import { RestorePage } from '../features/restore/RestorePage';
+import { SourceEditPage } from '../features/sources/SourceEditPage';
+import { SourcesPage } from '../features/sources/SourcesPage';
 import { WelcomePage } from '../features/welcome/WelcomePage';
 import { SyncProvider } from '../sync/SyncProvider';
 import { useVault, VaultProvider } from '../vault/VaultProvider';
@@ -78,6 +81,10 @@ function GatedRoutes() {
         <Route path="/graph" element={<GraphPage />} />
         <Route path="/settings" element={<SettingsPage />} />
       </Route>
+      <Route path="/settings/import" element={<ImportPage />} />
+      <Route path="/settings/sources" element={<SourcesPage />} />
+      <Route path="/settings/sources/new" element={<SourceEditPage />} />
+      <Route path="/settings/sources/:id" element={<SourceEditPage key={location.pathname} />} />
       <Route path="/settings/password" element={<ChangePasswordPage />} />
       <Route path="/settings/recovery-key" element={<NewRecoveryKeyPage />} />
       <Route path="/restore" element={<RestorePage />} />

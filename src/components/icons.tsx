@@ -44,6 +44,12 @@ export const ChartIcon = ({ size = 20, ...r }: P) => (
 export const NoteIcon = ({ size = 16, ...r }: P) => (
   <svg {...base(size, r)}><path d="M5 4h14v11l-5 5H5z" /><path d="M14 20v-5h5" /><path d="M8.5 9h7" /><path d="M8.5 12.5h4" /></svg>
 );
+export const BackspaceIcon = ({ size = 24, ...r }: P) => (
+  <svg {...base(size, { strokeWidth: 1.8, ...r })}><path d="M21 5H9l-6 7 6 7h12z" /><path d="M13 10l4 4M17 10l-4 4" /></svg>
+);
+export const CarryIcon = ({ size = 14, ...r }: P) => (
+  <svg {...base(size, r)}><path d="M4 7h11a5 5 0 0 1 0 10H8" /><path d="M8 13l-4 4 4 4" /></svg>
+);
 export const DiceIcon = ({ size = 20, ...r }: P) => (
   <svg {...base(size, r)}>
     <rect x="3.5" y="3.5" width="17" height="17" rx="4" />

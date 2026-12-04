@@ -12,8 +12,8 @@ const TABS = [
   { to: '/settings', label: 'Settings', icon: GearIcon, end: false },
 ] as const;
 
-/** Screens that use the full width from 900 px (ARCHITECTURE §1: a wide table and a chart need the space). */
-const WIDE = new Set(['/', '/graph']);
+/** Screens that use the full width (ARCHITECTURE §1: a wide table, the keypad beside the list and a chart need the space). */
+const isWide = (path: string) => path === '/' || path === '/graph' || path === '/month-end' || path.startsWith('/month-end/');
 
 /** Height of the bottom navigation without the safe area (64 px items + 16 px below). */
 export const NAV_HEIGHT = 80;
@@ -33,9 +33,9 @@ export function TabLayout() {
     };
   }, []);
   return (
-    <div className={`${styles.shell} ${WIDE.has(pathname) ? styles.shellWide : ''}`}>
+    <div className={`${styles.shell} ${isWide(pathname) ? styles.shellWide : ''}`}>
       <NightRidges />
-      <div className={`${styles.main} ${WIDE.has(pathname) ? styles.mainWide : ''}`}>
+      <div className={`${styles.main} ${isWide(pathname) ? styles.mainWide : ''}`}>
         <Outlet />
       </div>
       <nav className={styles.nav} aria-label="Main">

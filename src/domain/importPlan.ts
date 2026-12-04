@@ -210,6 +210,8 @@ export function planImport(a: Extract<ImportAnalysis, { ok: true }>, roles: Read
   const skippedCells: SkippedCell[] = [];
   const totalMismatches: TotalMismatch[] = [];
   const perColumn = new Map<number, string[]>();
+  // the Total column checks the sum only while it is skipped
+  const totalColumn = a.totalColumn !== null && (roles.get(a.totalColumn) ?? 'skip') === 'skip' ? a.totalColumn : null;
   for (const row of a.rows) {
     let sum = 0;
     for (const c of columns) {
@@ -232,8 +234,8 @@ export function planImport(a: Extract<ImportAnalysis, { ok: true }>, roles: Read
         existing: stored && stored.amountCents !== amount.cents ? stored.amountCents : null,
       });
     }
-    if (a.totalColumn !== null) {
-      const total = parseAmount(row.cells[a.totalColumn] ?? '');
+    if (totalColumn !== null) {
+      const total = parseAmount(row.cells[totalColumn] ?? '');
       if (total.kind === 'value' && total.cents !== sum) totalMismatches.push({ line: row.line, month: row.month, sum, total: total.cents });
     }
   }
@@ -254,7 +256,7 @@ export function planImport(a: Extract<ImportAnalysis, { ok: true }>, roles: Read
   });
   const counts = { new: 0, identical: 0, different: 0 };
   for (const v of values) counts[v.status]++;
-  return { ok: true, firstMonth, lastMonth, months: a.rows.length, sources, values, counts, skippedCells, totalMismatches, totalChecked: a.totalColumn !== null };
+  return { ok: true, firstMonth, lastMonth, months: a.rows.length, sources, values, counts, skippedCells, totalMismatches, totalChecked: totalColumn !== null };
 }
 
 // ---------- apply ----------

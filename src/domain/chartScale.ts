@@ -47,11 +47,21 @@ export function yAxis(values: readonly number[]): YAxis {
   return { min, max, step, ticks };
 }
 
-/** Month labels on the x axis: every month up to 24 months, every quarter up to 72, else every January. */
-export function xTicks(from: string, to: string): string[] {
+/**
+ * Month labels on the x axis: every month up to 24 months, every quarter up to 72, else every January. With
+ * the chart's width (`pxPerMonth`), the step grows until labels are at least `minGap` px apart (1, 3, 6, 12).
+ */
+export function xTicks(from: string, to: string, pxPerMonth?: number, minGap = 64): string[] {
   const span = monthDiff(from, to);
   if (span < 0) return [];
-  const every = span <= 24 ? 1 : span <= 72 ? 3 : 12;
+  let every = span <= 24 ? 1 : span <= 72 ? 3 : 12;
+  if (pxPerMonth !== undefined && pxPerMonth > 0) {
+    for (const e of [1, 3, 6, 12]) {
+      if (e < every) continue;
+      every = e;
+      if (e * pxPerMonth >= minGap) break;
+    }
+  }
   const ticks: string[] = [];
   for (let i = 0; i <= span; i++) {
     const m = addMonths(from, i);

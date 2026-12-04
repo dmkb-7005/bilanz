@@ -183,3 +183,4 @@ button.ovPinMonth:hover .ovMonth { color: var(--accent); }
   .ovTotalsRow { grid-template-columns: 1fr 1.3fr 1.2fr 90px 24px; }
   .ovTotalsData { height: 56px; }
 }
+.ovSecondary, .ovSecondary:hover { color: var(--text); background: var(--surface-2); }

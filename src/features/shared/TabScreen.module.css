@@ -47,14 +47,3 @@
 @media (min-width: 900px) {
   .fab { position: fixed; right: 24px; bottom: calc(24px + var(--snackbar-lift, 0px)); }
 }
-
-/* scaffold placeholders (v0.1.0): replaced screen by screen in phase 4 */
-.placeholderWrap { display: flex; flex-direction: column; gap: 12px; padding: 8px 16px 24px; }
-.placeholderCard { display: flex; flex-direction: column; gap: 10px; padding: 20px 16px; }
-.placeholderLabel { margin: 0; color: var(--muted); font-size: 13px; line-height: 18px; }
-.placeholderTitle { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
-.placeholderFacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 0; }
-.placeholderFact { display: flex; flex-direction: column; gap: 2px; }
-.placeholderNum { font-family: 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; font-size: 24px; line-height: 30px; font-weight: 700; }
-.placeholderList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); font-size: 14px; }
-.placeholderThis { color: var(--positive); font-size: 13px; font-weight: 600; }

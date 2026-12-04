@@ -1,4 +1,4 @@
-import { auditLine, formatChange, formatPct, formatSigned, shortDate, trend } from './display';
+import { auditLine, formatChange, formatPct, formatSigned, prettyExpression, shortDate, trend } from './display';
 import { balance } from './testData';
 
 describe('display text', () => {
@@ -28,5 +28,14 @@ describe('display text', () => {
     expect(auditLine({ ...b, updatedAt: later, updatedBy: 'device-b' }, name)).toBe('Changed 04‑12‑2026 · Android tablet');
     expect(auditLine({ ...b, origin: 'carried' }, name)).toBe('Carried over 03‑12‑2026 · Windows laptop');
     expect(auditLine({ ...b, origin: 'imported' }, name)).toBe('Imported 03‑12‑2026 · Windows laptop');
+  });
+});
+
+describe('prettyExpression', () => {
+  it('groups thousands and spaces operators', () => {
+    expect(prettyExpression('98765+6115,45')).toBe('98.765 + 6.115,45');
+    expect(prettyExpression('1200+350,5-49,99')).toBe('1.200 + 350,5 − 49,99');
+    expect(prettyExpression('-5*3/2')).toBe('−5 × 3 ÷ 2');
+    expect(prettyExpression('1234,5678')).toBe('1.234,5678');
   });
 });

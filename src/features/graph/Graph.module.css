@@ -1,0 +1,150 @@
+/* Graph (design 03, canvas "Bilanz – Graph"). */
+.grScreen { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 24px 24px; }
+.grHeader { padding: 0; }
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.fig { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+/* controls */
+.controls { flex: none; display: flex; flex-direction: column; gap: 10px; }
+.controlRow { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.chips { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 12px;
+  color: var(--on-accent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 20px;
+}
+.chipDot { width: 8px; height: 8px; border-radius: 4px; background: var(--on-accent); opacity: 0.55; }
+.sourcesChip {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 14px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 0;
+  border-radius: 20px;
+}
+.sourcesChip svg { color: var(--muted); }
+.segmented { height: 44px; display: flex; padding: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+.segment {
+  height: 38px;
+  min-width: 44px;
+  padding: 0 14px;
+  color: var(--text-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  border-radius: 19px;
+}
+.segment[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); }
+.switchLabel { height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0; color: var(--text); font-family: var(--font-ui); font-size: 14px; font-weight: 600; background: transparent; border: 0; }
+.switch { position: relative; flex: none; width: 48px; height: 28px; background: var(--border); border-radius: 14px; }
+.switchKnob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: var(--muted); border-radius: 11px; transition: left 0.15s; }
+.switchOn { background: var(--accent); }
+.switchOn .switchKnob { left: 23px; background: var(--on-accent); }
+.forecastRow { justify-content: flex-end; gap: 10px 24px; }
+.labelled { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.customRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.monthInput {
+  height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color-scheme: dark;
+}
+
+/* chart card */
+.chartCard { flex: 1; min-height: 0; margin-top: 14px; display: flex; flex-direction: column; gap: 12px; padding: 16px 24px; }
+.plotWrap { position: relative; flex: 1; min-height: 200px; outline: none; touch-action: pan-y; }
+.plotWrap:focus { outline: none; }
+.plotWrap:focus-visible { box-shadow: 0 0 0 2px var(--accent); border-radius: 8px; }
+.plot { position: absolute; inset: 0; display: block; overflow: visible; }
+.yLabel, .xLabel { position: absolute; font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; }
+.yLabel { left: 0; text-align: right; font-family: var(--font-num); font-weight: 500; color: var(--muted); }
+.xLabel { width: 80px; text-align: center; font-weight: 500; color: var(--muted); }
+.xYear { font-weight: 600; color: var(--text-2); }
+.xForecast { color: var(--faint); }
+.forecastLabel { position: absolute; top: 2px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); pointer-events: none; }
+.tooltip {
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #2e3647;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.tipTitle { font-size: 13px; line-height: 18px; font-weight: 600; }
+.tipRow { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; }
+.tipLabel { flex: 1; color: var(--text-2); }
+.tipValue { font-weight: 600; }
+.dot8 { flex: none; width: 8px; height: 8px; border-radius: 4px; }
+
+/* legend */
+.legend { flex: none; display: grid; grid-template-columns: 1fr; gap: 8px 32px; }
+.legendTwo { grid-template-columns: 1fr 1fr; }
+.legendItem { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; line-height: 20px; }
+.legendName { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.dot10 { flex: none; width: 10px; height: 10px; border-radius: 5px; }
+.legendValue { font-size: 15px; font-weight: 600; }
+.legendForecast { color: var(--text-2); }
+.legendNone { color: var(--muted); font-style: italic; }
+.noSeries { margin: auto; color: var(--muted); font-size: 15px; }
+
+/* sources sheet */
+.sheetList { display: flex; flex-direction: column; padding: 0 8px 8px; }
+.check {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 14px;
+}
+.check:hover { background: rgba(255, 255, 255, 0.04); }
+.box { flex: none; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; color: var(--on-accent); border: 2px solid var(--border-dashed); border-radius: 6px; }
+.boxOn { background: var(--accent); border-color: var(--accent); }
+
+/* empty */
+.empty { width: 100%; max-width: 480px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.emptyTitle { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+.link { align-self: flex-start; height: 44px; display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none; }
+
+@media (max-width: 899px) {
+  .legendTwo { grid-template-columns: 1fr; }
+}

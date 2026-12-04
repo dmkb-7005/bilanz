@@ -9,6 +9,7 @@ import { formStyles } from '../../components/form/Form';
 import {
   AlertIcon,
   ArchiveIcon,
+  DeviceIcon,
   CheckIcon,
   ChevronRight,
   ExternalIcon,
@@ -19,12 +20,18 @@ import {
   RefreshIcon,
   RestoreIcon,
   StorageIcon,
+  TableIcon,
   TimerIcon,
+  UploadIcon,
   WarnIcon,
 } from '../../components/icons';
 import { useSnackbar, useSnackbarPlacement } from '../../components/Snackbar';
 import { updateSettings, useMeta, useSettings } from '../../db/meta';
 import { backupStatus, daysAgo } from '../../domain/backupStatus';
+import { deviceName } from '../../domain/entries';
+import { monthOf } from '../../domain/months';
+import { sortedSources } from '../../domain/sources';
+import { FieldMessage, TextField } from '../../components/form/Form';
 import { useVault } from '../../vault/VaultProvider';
 import { backupFileName, encodeBackup, saveFile } from '../../backup/backupFile';
 import { db } from '../../db/db';
@@ -61,6 +68,10 @@ function Row({ icon, label, sub, value, to, onClick, accent }: { icon: ReactNode
   );
   return to ? <Link to={to} className={s.row}>{content}</Link> : <button type="button" className={s.row} onClick={onClick}>{content}</button>;
 }
+
+/** Backup reminder (SCOPE §5.4): 7 · 14 · 30 · 90 days · never (0 = never). */
+const REMINDER_OPTIONS = [7, 14, 30, 90, 0];
+const reminderLabel = (days: number) => (days === 0 ? 'Never' : `${days} days`);
 
 function OptionSheet<T extends number>({ title, options, label, value, onPick, onClose }: { title: string; options: T[]; label: (v: T) => string; value: T; onPick: (v: T) => void; onClose: () => void }) {
   return (
@@ -105,7 +116,7 @@ export function SettingsPage() {
   }
   const [persisted, setPersisted] = useState<boolean | null>(null);
   const [checking, setChecking] = useState(false);
-  const [sheet, setSheet] = useState<'idle' | 'background' | null>(null);
+  const [sheet, setSheet] = useState<'idle' | 'background' | 'device' | 'reminder' | null>(null);
   const [scrolled, setScrolled] = useState(false);
   useSnackbarPlacement(NAV_HEIGHT + 12);
 
@@ -129,6 +140,9 @@ export function SettingsPage() {
   }
 
   if (!settings) return null;
+  const allSources = sortedSources(vault.payload);
+  const closedCount = allSources.filter((x) => x.lastMonth !== null && x.lastMonth < monthOf(new Date())).length;
+  const sourcesValue = allSources.length === 0 ? 'None yet' : closedCount ? `${allSources.length - closedCount} · ${closedCount} closed` : String(allSources.length);
   const backup = backupStatus(lastBackupAt ?? null, settings.backupReminderDays ?? Number.POSITIVE_INFINITY);
   const links = buildLinks(BUILD_INFO);
   const deployed = Number.isNaN(Date.parse(BUILD_INFO.deployedAt)) ? BUILD_INFO.deployedAt : displayDateTime(BUILD_INFO.deployedAt);
@@ -139,6 +153,13 @@ export function SettingsPage() {
       <div className={`${t.scroll} ${s.body}`} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 4)}>
         <Section label="Sync">
           <DropboxCard />
+        </Section>
+
+        <Section label="Data">
+          <div className={`${t.glass} ${s.group}`}>
+            <Row icon={<TableIcon />} label="Sources" value={sourcesValue} to="/settings/sources" />
+            <Row icon={<UploadIcon />} label="Import history from CSV" to="/settings/import" />
+          </div>
         </Section>
 
         <Section label="Backup">
@@ -169,6 +190,9 @@ export function SettingsPage() {
               <button type="button" className={formStyles.secondary} onClick={() => navigate('/restore')}><RestoreIcon />Restore from backup</button>
             </div>
           </div>
+          <div className={`${t.glass} ${s.group}`}>
+            <Row icon={<TimerIcon />} label="Backup reminder" value={reminderLabel(settings.backupReminderDays ?? 0)} onClick={() => setSheet('reminder')} />
+          </div>
         </Section>
 
         <Section label="Security">
@@ -182,6 +206,12 @@ export function SettingsPage() {
             <Row icon={<RecoveryKeyIcon />} label="New recovery key" to="/settings/recovery-key" />
             <div className={s.divider} />
             <Row icon={<LockIcon />} label="Lock now" accent onClick={() => vault.lock({ kind: 'manual' })} />
+          </div>
+        </Section>
+
+        <Section label="This device">
+          <div className={`${t.glass} ${s.group}`}>
+            <Row icon={<DeviceIcon />} label="Device name" value={vault.deviceId ? deviceName(vault.payload, vault.deviceId) : ''} onClick={() => setSheet('device')} />
           </div>
         </Section>
 
@@ -216,6 +246,20 @@ export function SettingsPage() {
         </Section>
       </div>
 
+      {sheet === 'reminder' && (
+        <OptionSheet
+          title="Backup reminder"
+          options={REMINDER_OPTIONS}
+          label={reminderLabel}
+          value={settings.backupReminderDays ?? 0}
+          onClose={() => setSheet(null)}
+          onPick={(v) => {
+            void updateSettings({ backupReminderDays: v === 0 ? null : v });
+            setSheet(null);
+            snackbar.show({ message: v === 0 ? 'Backup reminder off' : `Backup reminder after ${reminderLabel(v)}` });
+          }}
+        />
+      )}
       {sheet === 'idle' && (
         <OptionSheet
           title="Auto-lock after inactivity"
@@ -244,6 +288,40 @@ export function SettingsPage() {
           }}
         />
       )}
+      {sheet === 'device' && vault.deviceId && (
+        <DeviceNameSheet
+          current={deviceName(vault.payload, vault.deviceId)}
+          onClose={() => setSheet(null)}
+          onSave={(name) => {
+            void vault.renameDevice(name).then(() => snackbar.show({ message: 'Device name saved' }));
+            setSheet(null);
+          }}
+        />
+      )}
     </div>
+  );
+}
+
+/** Settings › This device › Device name: used in the audit lines on every device. */
+function DeviceNameSheet({ current, onSave, onClose }: { current: string; onSave: (name: string) => void; onClose: () => void }) {
+  const [name, setName] = useState(current);
+  const valid = name.trim().length > 0;
+  return (
+    <BottomSheet
+      title="Device name"
+      onClose={onClose}
+      footer={<button type="button" className={formStyles.primary} disabled={!valid} onClick={() => onSave(name)}>Save</button>}
+    >
+      <form
+        className={s.sheetForm}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (valid) onSave(name);
+        }}
+      >
+        <TextField label="Name" value={name} onChange={setName} maxLength={40} autoFocus autoComplete="off" />
+        <FieldMessage />
+      </form>
+    </BottomSheet>
   );
 }

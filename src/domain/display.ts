@@ -45,3 +45,14 @@ export function auditLine(b: Balance, deviceName: (id: string) => string): strin
   const verb = b.origin === 'carried' ? 'Carried over' : b.origin === 'imported' ? 'Imported' : b.createdAt === b.updatedAt ? 'Entered' : 'Changed';
   return `${verb} ${shortDate(b.updatedAt)} · ${deviceName(b.updatedBy)}`;
 }
+
+/** A keypad calculation for reading: `98765+6115,45` → `98.765 + 6.115,45`, operators `× ÷ −`. */
+export function prettyExpression(expr: string): string {
+  return expr
+    .replace(/(?<![0-9,])(\d+)/g, (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.'))
+    .replace(/(?<=[0-9,])([+\-*/])/g, ' $1 ')
+    .replace(/\*/g, '×')
+    .replace(/\//g, '÷')
+    .replace(/-/g, MINUS)
+    .trimEnd();
+}
