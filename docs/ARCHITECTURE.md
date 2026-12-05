@@ -1,6 +1,6 @@
 # Bilanz: architecture
 
-Status: **approved** (2026-12-03)
+Status: **approved** (2026-12-03) · reflects **v1.0.0** (2026-12-05)
 
 Follows `docs/PLAYBOOK.md`, using the multi-device, encrypted variant (§13). Built from **PassMan's code** (`dmkb-7005/passman`), not from the plain starter: crypto, sync, vault provider, update gate, welcome/unlock flows and the Dropbox card are copied and renamed; the login-specific parts are removed. The amount keypad comes from **Xpence v2** (`dmkb-7005/xpence-v2`).
 
@@ -48,7 +48,8 @@ src/
   crypto/               bytes, aes, kdf (+ worker), recoveryKey, vaultFile                 ← PassMan, renamed
   domain/
     money.ts            parse/format cents, expression evaluator                           ← Xpence
-    keypad.ts           keypad key handling, amount view                                   ← Xpence
+    keypad.ts           keypad key handling, amount view, laptop keys, value from keypad   ← Xpence + new
+    display.ts          signed changes, %, audit lines, readable calculations             new
     months.ts           YYYY-MM arithmetic, ranges, labels, default Month-end month         new
     records.ts          types + Zod schemas: Source, Balance, MonthNote, Device, Tombstone new
     audit.ts            created / changed / deleted / undeleted: audit fields on every change new
@@ -57,7 +58,8 @@ src/
     repair.ts           rules between records after a merge (DATA-MODEL §3)                 new
     ledger.ts           month table: totals, completeness, deltas (€ and %), 12-month change new
     forecast.ts         least-squares trend over the last N points, projection             new
-    chartScale.ts       nice axis ticks, scales, path building for the SVG chart           new
+    chartScale.ts       nice y ticks, x ticks by available width, short axis labels        new
+    graph.ts            period, series (Total = complete months), forecast, y axis         new
     csv.ts              RFC 4180 parser (BOM, CRLF, quotes), separator detection            ← PassMan chromeCsv, generalised
     importPlan.ts       wide CSV → months × sources, matching, new/identical/different     new
     merge.ts            per-collection merge by id (later updatedAt wins, tombstones)      ← PassMan, generalised
@@ -66,21 +68,26 @@ src/
   sync/                 dropboxAuth, dropboxClient (VAULT_PATH = '/bilanz.vault'), contentHash,
                         syncEngine, signIn, syncMeta, SyncProvider, sheets                  ← PassMan
   vault/VaultProvider   unlocked state; actions: setBalance, clearBalance (+undo), carryOver,
-                        setMonthNote, add/edit/reorder/close/delete source, renameDevice,
-                        importPlan, restore; serial write queue; auto-lock                  ← PassMan, new actions
+                        setMonthNote, add/update/move/reorder/delete source (+undo), renameDevice,
+                        applyImport, restore; serial write queue; auto-lock; lists this device
+                        in the vault on first unlock                                       ← PassMan, new actions
   backup/               backupFile (name `bilanz-backup-YYYY-MM-DD.json.txt`)              ← PassMan
   db/                   Dexie `vault` + `meta`                                              ← PassMan
   features/
-    welcome/, unlock/, restore/      ← PassMan (copy edited for Bilanz, + device name step)
-    overview/           OverviewPage, MonthTable, hero
-    month-end/          MonthEndPage, SourceRow, month switcher, note field
-    graph/              GraphPage, LineChart (SVG), series and period pickers, forecast panel
-    settings/           SettingsPage, DropboxCard, password/recovery pages ← PassMan; sources/ (list + form), import/
-  components/           icons, NightRidges, BottomSheet, Snackbar, form/ ← PassMan; amount/ (Keypad, AmountCard) ← Xpence
+    welcome/, unlock/, restore/      ← PassMan (copy edited for Bilanz, hints removed)
+    overview/           OverviewPage: hero, Totals / All sources table, tooltips          design 01
+    month-end/          MonthEndPage (rows, keypad panel, note), Keypad                    design 02 (keypad ← Xpence)
+    graph/              GraphPage, LineChart (SVG), Sources sheet                         design 03
+    import/             ImportPage: choose, summary, differences review, done             design 04
+    sources/            SourcesPage, SourceEditPage                                       existing style, no canvas
+    settings/           SettingsPage (+ device name, backup reminder), DropboxCard,
+                        password/recovery pages                                            ← PassMan
+    shared/             TabHeader, tab screen styles
+  components/           icons, NightRidges, BottomSheet, Snackbar, form/                   ← PassMan
   sw.ts, sw/gate.ts     approved-build gate                                                 ← PassMan (cache prefix `bilanz-`)
 ```
 
-Everything PassMan-specific is removed: logins, generator, Chrome import, clipboard clearing.
+Everything PassMan-specific is removed: logins, generator, Chrome import. Clipboard clearing stays for the recovery key.
 
 ## 5. Main flows
 
@@ -114,7 +121,7 @@ As PassMan: export = the encrypted vault file (`bilanz-backup-YYYY-MM-DD.json.tx
 - Repo `dmkb-7005/bilanz` (public), served at `https://dmkb-7005.github.io/bilanz/`, Vite `base: '/bilanz/'`.
 - Deploy workflow from PassMan (Actions pinned to SHAs, `version.json` with build metadata). `github-pages` environment with required reviewer = the user.
 - CSP as PassMan: `connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com`, `script-src 'self' 'wasm-unsafe-eval'`.
-- Manifest: name "Bilanz", `orientation: any`, theme/background `#1a1f2b`, icons any + maskable (new Bilanz icon, designed later; placeholder until then), shortcut **Enter month-end balances** → `./#/month-end`.
+- Manifest: name "Bilanz", `orientation: any`, theme/background `#1a1f2b`, icons any + maskable: the **Bilanz icon** (night ridges, blue trend line ending in a white dot, dotted green forecast; made by the user, 2026-12-04, `public/icons/`), shortcut **Enter month-end balances** → `./#/month-end`.
 
 ## 7. Build phases
 

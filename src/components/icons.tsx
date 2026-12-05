@@ -22,8 +22,6 @@ export const ChevronUp = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><pa
 export const ChevronDown = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M6 9l6 6 6-6" /></svg>;
 export const CloseIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M18 6L6 18M6 6l12 12" /></svg>;
 export const PlusIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M12 5v14M5 12h14" /></svg>;
-export const MinusIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><path d="M5 12h14" /></svg>;
-export const SearchIcon = ({ size = 20, ...r }: P) => <svg {...base(size, r)}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>;
 export const ExternalIcon = ({ size = 16, ...r }: P) => (
   <svg {...base(size, r)}><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
 );
@@ -49,14 +47,6 @@ export const BackspaceIcon = ({ size = 24, ...r }: P) => (
 );
 export const CarryIcon = ({ size = 14, ...r }: P) => (
   <svg {...base(size, r)}><path d="M4 7h11a5 5 0 0 1 0 10H8" /><path d="M8 13l-4 4 4 4" /></svg>
-);
-export const DiceIcon = ({ size = 20, ...r }: P) => (
-  <svg {...base(size, r)}>
-    <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
-    {[[8.5, 8.5], [15.5, 8.5], [12, 12], [8.5, 15.5], [15.5, 15.5]].map(([cx, cy]) => (
-      <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.2" fill="currentColor" stroke="none" />
-    ))}
-  </svg>
 );
 export const GearIcon = ({ size = 20, ...r }: P) => (
   <svg {...base(size, r)}>
@@ -142,11 +132,6 @@ export const FileIcon = ({ size = 20, ...r }: P) => (
 export const DeviceIcon = ({ size = 18, ...r }: P) => (
   <svg {...base(size, r)}><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></svg>
 );
-export const NotEqualIcon = ({ size = 14, ...r }: P) => (
-  <svg {...base(size, r)}><path d="M5 9h14M5 15h14M15.5 5l-7 14" /></svg>
-);
-
-// restore (brief 10)
 export const MinusCircleIcon = ({ size = 20, ...r }: P) => (
   <svg {...base(size, r)}><circle cx="12" cy="12" r="9" /><path d="M8 12h8" /></svg>
 );

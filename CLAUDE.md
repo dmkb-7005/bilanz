@@ -17,6 +17,7 @@ Records the month-end balance of every account, cash box and other source of mon
 - Data: encrypted vault file (playbook §13), master password + recovery key, auto-lock.
 - Sync: Dropbox using **PassMan's Dropbox app** (same App key), file `/bilanz.vault` in its App folder. Never touch any other file there.
 - Updates: approved-build gate with build metadata (playbook §6).
+- Icon: the Bilanz icon in `public/icons/` (made by the user). Don't replace it; keep all sizes in sync if it ever changes.
 - Main action (app shortcut): **Enter month-end balances** → `./#/month-end`.
 - Backup file name: `bilanz-backup-YYYY-MM-DD.json.txt` (encrypted vault file).
 - UI copy: English. Currency: € only.
@@ -28,6 +29,9 @@ See `docs/ARCHITECTURE.md` §1.
 
 ## Decisions after approval
 
+- 2026-12-05: v1.0.0 released after the device checks (`docs/DEVICE-CHECKS.md`).
+- 2026-12-04: Overview table in the light tone; CSV import fills empty cells with €0,00 (not outside an existing source's range).
+- 2026-12-04: The Bilanz icon, made by the user (`public/icons/`).
 - 2026-12-03: Minimal hints: no explanatory leads, tips or info notes; only errors and warnings before irreversible actions (SCOPE §11).
 
 ## How to hand over work
